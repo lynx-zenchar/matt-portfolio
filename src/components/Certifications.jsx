@@ -1,14 +1,14 @@
 import {
   Avatar,
-  Box,
   Button,
   Card,
-  CardActions,
-  CardContent,
-  CardHeader,
-  Typography,
-} from '@mui/material'
-import OpenInNew from '@mui/icons-material/OpenInNew'
+  Group,
+  SimpleGrid,
+  Stack,
+  Text,
+  Title,
+} from '@mantine/core'
+import { IconExternalLink } from '@tabler/icons-react'
 import { Tags } from './Skills'
 
 const CERTS = [
@@ -55,44 +55,38 @@ const CERTS = [
 
 export default function Certifications() {
   return (
-    <Box component="section" id="certifications">
-      <Typography variant="h2" sx={{ mb: 3 }}>
-        Certifications
-      </Typography>
-      <Box
-        sx={{ display: 'grid', gridTemplateColumns: { md: '1fr 1fr' }, gap: 2 }}
-      >
+    <Stack component="section" id="certifications">
+      <Title order={2}>Certifications</Title>
+      <SimpleGrid cols={{ base: 1, sm: 2 }}>
         {CERTS.map((c) => (
-          <Card
-            key={c.pdf}
-            component="article"
-            sx={{ display: 'flex', flexDirection: 'column' }}
-          >
-            <CardHeader
-              avatar={<Avatar src={c.icon} />}
-              title={c.issuer}
-              subheader={c.date}
-            />
-            <CardContent sx={{ pt: 0, flex: 1 }}>
-              <Typography variant="h3">{c.title}</Typography>
-              <Typography color="text.secondary" sx={{ my: 2 }}>
-                {c.description}
-              </Typography>
-              <Tags items={c.skills} />
-            </CardContent>
-            <CardActions>
+          <Card component="article" key={c.pdf} withBorder padding="lg">
+            <Group gap="xs">
+              <Avatar src={c.icon} size="sm" alt="" />
+              <Text size="sm" c="dimmed">
+                {c.issuer} · {c.date}
+              </Text>
+            </Group>
+            <Title order={3} size="lg" my="sm">
+              {c.title}
+            </Title>
+            <Text mb="sm">{c.description}</Text>
+            <Tags items={c.skills} />
+            <Group mt="auto" pt="md">
               <Button
+                component="a"
                 href={c.pdf}
+                variant="filled"
+                color="blue.7"
                 target="_blank"
                 rel="noreferrer"
-                endIcon={<OpenInNew />}
+                rightSection={<IconExternalLink size={17} />}
               >
                 View Certificate
               </Button>
-            </CardActions>
+            </Group>
           </Card>
         ))}
-      </Box>
-    </Box>
+      </SimpleGrid>
+    </Stack>
   )
 }

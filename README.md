@@ -10,8 +10,8 @@ Personal portfolio site built with React + Vite. Features pages for Home, Experi
  
 - **Framework:** React 19 + Vite
 - **Routing:** React Router DOM
-- **Styling:** Material UI, Material Icons and Emotion
-- **Fonts:** Roboto (self-hosted via Fontsource)
+- **Styling:** Mantine and Tabler Icons
+- **Fonts:** System font stack
 - **Deployment:** Vercel
  
 ---
@@ -43,7 +43,6 @@ npm run preview
 src/
 ├── components/
 │   ├── Certifications.jsx
-│   ├── Halo.jsx
 │   ├── Skills.jsx
 │   ├── Navbar.jsx
 │   └── Footer.jsx
@@ -51,8 +50,6 @@ src/
 │   ├── Home.jsx
 │   ├── Experience.jsx
 │   └── Projects.jsx
-├── styles/
-│   └── Halo.css
 ├── theme.js
 ├── App.jsx
 └── main.jsx
@@ -69,6 +66,6 @@ src/
 | Projects | `src/pages/Projects.jsx` |
 | Certifications | `src/components/Certifications.jsx` |
 | Profile photo | `public/mesoph.jpg` |
-| Color theme | `palette` in `src/theme.js` |
+| Color theme | `colors` in `src/theme.js` |
  
 ---

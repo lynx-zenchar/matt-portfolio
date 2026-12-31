@@ -1,15 +1,15 @@
 import {
+  Anchor,
   Avatar,
-  Box,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
   Container,
+  Divider,
+  Group,
+  List,
   Stack,
-  Typography,
-} from '@mui/material'
-import Work from '@mui/icons-material/WorkRounded'
+  Text,
+  Title,
+} from '@mantine/core'
+import { IconBriefcase } from '@tabler/icons-react'
 import Certifications from '../components/Certifications'
 import Skills, { Tags } from '../components/Skills'
 
@@ -136,94 +136,82 @@ function Entry({ entry }) {
     bullets,
   } = entry
   return (
-    <Card component="article">
-      <CardHeader
-        avatar={
-          <Avatar
-            src={logo}
-            sx={{
-              bgcolor: logo ? 'white' : 'primary.main',
-              color: 'primary.contrastText',
-              '& img': { objectFit: 'contain' },
-            }}
-          >
-            <Work />
-          </Avatar>
-        }
-        title={<Typography variant="h3">{org || school}</Typography>}
-        subheader={[date, location].filter(Boolean).join(' · ')}
-      />
+    <Stack component="article" gap="sm">
+      <Group wrap="nowrap">
+        <Avatar
+          src={logo}
+          alt=""
+          size={48}
+          radius="md"
+          bg={logo ? 'white' : 'blue.8'}
+          c="blue.2"
+          styles={{ image: { objectFit: 'contain', padding: 3 } }}
+        >
+          <IconBriefcase />
+        </Avatar>
+        <Stack gap={2}>
+          <Title order={3} size="lg">
+            {org || school}
+          </Title>
+          {date && (
+            <Text size="sm" c="dimmed">
+              {date} · {location}
+            </Text>
+          )}
+        </Stack>
+      </Group>
       {(title || degree) && (
-        <CardContent sx={{ pt: 0 }}>
-          <Typography variant="subtitle1" color="primary">
-            {title || degree}
-          </Typography>
-          {bullets && (
-            <Box
-              component="ul"
-              sx={{
-                pl: 2.5,
-                mb: 0,
-                color: 'text.secondary',
-                '& li': { mt: 1 },
-              }}
-            >
-              {bullets.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </Box>
-          )}
-          {courses && (
-            <>
-              <Typography sx={{ my: 1.5 }}>
-                GPA {gpa} · Relevant coursework
-              </Typography>
-              <Tags items={courses} />
-            </>
-          )}
-        </CardContent>
+        <Text c="blue.2" fw={600}>
+          {title || degree}
+        </Text>
       )}
-    </Card>
+      {bullets && (
+        <List spacing="xs" c="dark.1">
+          {bullets.map((b) => (
+            <List.Item key={b}>{b}</List.Item>
+          ))}
+        </List>
+      )}
+      {courses && (
+        <>
+          <Text>GPA {gpa} · Relevant coursework</Text>
+          <Tags items={courses} />
+        </>
+      )}
+    </Stack>
   )
 }
 
 export default function Experience() {
   return (
-    <Container sx={{ py: 6 }}>
-      <Typography variant="h1">Experience</Typography>
-      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: 3 }}>
-        {['Education', 'Certifications', 'Skills'].map((label) => (
-          <Button
-            variant="outlined"
-            key={label}
-            href={'#' + label.toLowerCase()}
-          >
-            {label}
-          </Button>
-        ))}
-      </Stack>
-      <Stack spacing={6} sx={{ mt: 5 }}>
-        <Box component="section">
-          <Typography variant="h2" sx={{ mb: 3 }}>
-            Work Experience
-          </Typography>
-          <Stack spacing={2}>
-            {EXPERIENCE.map((entry) => (
-              <Entry key={entry.org} entry={entry} />
+    <Container py={48}>
+      <Stack gap={36}>
+        <Stack gap="sm">
+          <Title>Experience</Title>
+          <Group>
+            {['Education', 'Certifications', 'Skills'].map((label) => (
+              <Anchor key={label} href={'#' + label.toLowerCase()}>
+                {label}
+              </Anchor>
             ))}
-          </Stack>
-        </Box>
-        <Box component="section" id="education">
-          <Typography variant="h2" sx={{ mb: 3 }}>
-            Education
-          </Typography>
-          <Stack spacing={2}>
-            {EDUCATION.map((entry) => (
-              <Entry key={entry.school} entry={entry} />
-            ))}
-          </Stack>
-        </Box>
+          </Group>
+        </Stack>
+        <Stack component="section" gap="xl">
+          <Title order={2}>Work Experience</Title>
+          {EXPERIENCE.map((entry) => (
+            <Entry key={entry.org} entry={entry} />
+          ))}
+        </Stack>
+        <Divider />
+        <Stack component="section" id="education" gap="xl">
+          <Title order={2}>Education</Title>
+          {EDUCATION.map((entry) => (
+            <Entry key={entry.school} entry={entry} />
+          ))}
+        </Stack>
+        <Divider />
         <Certifications />
+        <Divider />
         <Skills />
       </Stack>
     </Container>

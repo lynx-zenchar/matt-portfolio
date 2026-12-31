@@ -1,16 +1,17 @@
 import {
-  Box,
+  Anchor,
   Button,
   Card,
-  CardActions,
-  CardContent,
-  CardMedia,
   Container,
+  Group,
+  Image,
+  List,
+  SimpleGrid,
   Stack,
-  Typography,
-} from '@mui/material'
-import GitHub from '@mui/icons-material/GitHub'
-import OpenInNew from '@mui/icons-material/OpenInNew'
+  Text,
+  Title,
+} from '@mantine/core'
+import { IconBrandGithub, IconExternalLink } from '@tabler/icons-react'
 import { Tags } from '../components/Skills'
 
 const PROJECTS = [
@@ -222,30 +223,32 @@ const categories = {
 
 function ProjectCard({ project: p }) {
   return (
-    <Card component="article" sx={{ display: 'flex', flexDirection: 'column' }}>
+    <Card component="article" withBorder padding="lg">
       {p.image && (
-        <CardMedia component="img" image={p.image} alt={p.title} height="180" />
+        <Card.Section mb="md">
+          <Image src={p.image} alt={p.title} h={180} />
+        </Card.Section>
       )}
-      <CardContent sx={{ flex: 1 }}>
-        <Typography color="primary" variant="body2">
+      <Stack gap="sm">
+        <Text size="sm" c="blue.3">
           {p.type} · {p.date}
-        </Typography>
-        <Typography variant="h3" sx={{ my: 2 }}>
-          {p.title}
-        </Typography>
-        <Typography color="text.secondary">{p.description}</Typography>
-        <Box component="ul" sx={{ pl: 2.5, color: 'primary.main' }}>
+        </Text>
+        <Title order={3}>{p.title}</Title>
+        <Text c="dark.1">{p.description}</Text>
+        <List spacing={4} size="sm">
           {p.highlights.map((h) => (
-            <li key={h}>{h}</li>
+            <List.Item key={h}>{h}</List.Item>
           ))}
-        </Box>
+        </List>
         <Tags items={p.tags} />
-      </CardContent>
+      </Stack>
       {(p.github || p.demo) && (
-        <CardActions sx={{ flexWrap: 'wrap' }}>
+        <Group mt="auto" pt="lg" gap="xs">
           {p.github && (
             <Button
-              startIcon={<GitHub />}
+              component="a"
+              variant="default"
+              leftSection={<IconBrandGithub size={18} />}
               href={p.github}
               target="_blank"
               rel="noreferrer"
@@ -256,7 +259,10 @@ function ProjectCard({ project: p }) {
           )}
           {p.demo && (
             <Button
-              endIcon={<OpenInNew />}
+              component="a"
+              variant="filled"
+              color="blue.7"
+              rightSection={<IconExternalLink size={17} />}
               href={p.demo}
               target="_blank"
               rel="noreferrer"
@@ -264,7 +270,7 @@ function ProjectCard({ project: p }) {
               Live Demo
             </Button>
           )}
-        </CardActions>
+        </Group>
       )}
     </Card>
   )
@@ -272,35 +278,24 @@ function ProjectCard({ project: p }) {
 
 export default function Projects() {
   return (
-    <Container sx={{ py: 6 }}>
-      <Typography variant="h1">Projects</Typography>
-      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: 3 }}>
+    <Container py={48}>
+      <Title>Projects</Title>
+      <Group mt="sm">
         {Object.entries(categories).map(([id, label]) => (
-          <Button key={id} variant="outlined" href={'#' + id}>
+          <Anchor key={id} href={'#' + id}>
             {label}
-          </Button>
+          </Anchor>
         ))}
-      </Stack>
+      </Group>
       {Object.entries(categories).map(([id, label]) => (
-        <Box component="section" key={id} id={id} sx={{ mt: 5 }}>
-          <Typography variant="h2" sx={{ mb: 3 }}>
-            {label}
-          </Typography>
-          <Box
-            sx={{
-              display: 'grid',
-              gap: 2,
-              gridTemplateColumns: {
-                sm: 'repeat(2,minmax(0,1fr))',
-                lg: 'repeat(3,minmax(0,1fr))',
-              },
-            }}
-          >
+        <Stack component="section" key={id} id={id} mt={36}>
+          <Title order={2}>{label}</Title>
+          <SimpleGrid cols={{ base: 1, sm: 2 }}>
             {PROJECTS.filter((p) => p.category === label).map((p) => (
               <ProjectCard key={p.title} project={p} />
             ))}
-          </Box>
-        </Box>
+          </SimpleGrid>
+        </Stack>
       ))}
     </Container>
   )

@@ -1,121 +1,114 @@
 import {
-  Box,
+  ActionIcon,
+  Anchor,
+  Avatar,
   Button,
-  Chip,
   Container,
-  IconButton,
-  Link,
-  Paper,
+  Divider,
+  Flex,
+  Group,
   Stack,
+  Text,
+  Title,
   Tooltip,
-  Typography,
-} from '@mui/material'
-import ArrowForward from '@mui/icons-material/ArrowForwardRounded'
-import GitHub from '@mui/icons-material/GitHub'
-import LinkedIn from '@mui/icons-material/LinkedIn'
-import LocationOn from '@mui/icons-material/LocationOnRounded'
-import { Link as RouterLink } from 'react-router-dom'
-import Halo from '../components/Halo'
+} from '@mantine/core'
+import {
+  IconArrowRight,
+  IconBrandGithub,
+  IconBrandLinkedin,
+  IconMail,
+  IconMapPin,
+} from '@tabler/icons-react'
+import { Link } from 'react-router-dom'
 import Skills from '../components/Skills'
+
+const contacts = [
+  ['GitHub', 'https://github.com/lynx-zenchar', <IconBrandGithub size={20} />],
+  [
+    'LinkedIn',
+    'https://www.linkedin.com/in/matthew-eleazar-nd/',
+    <IconBrandLinkedin size={20} />,
+  ],
+  ['Email', 'mailto:matteleazar@gmail.com', <IconMail size={20} />],
+]
 
 export default function Home() {
   return (
-    <Container sx={{ pt: 3, pb: 8 }}>
-      <Paper
-        elevation={0}
-        sx={{
-          background:
-            'radial-gradient(circle at 78% 45%,#153e71, #0b1a2e 48%,#14181d)',
-          borderRadius: 2,
-          display: 'grid',
-          gridTemplateColumns: { md: '1.15fr 1fr' },
-          alignItems: 'center',
-          gap: 3,
-          p: { xs: 2, sm: 5, lg: 7 },
-          mb: 6,
-        }}
+    <Container pb={60}>
+      <Flex
+        component="section"
+        direction={{ base: 'column-reverse', sm: 'row' }}
+        justify="space-between"
+        align="center"
+        gap="xl"
+        py={{ base: 36, md: 80 }}
       >
-        <Box>
-          <Chip
-            size="small"
-            icon={<LocationOn />}
-            color="primary"
-            variant="outlined"
-            label="Dallas, TX · Open to opportunities"
-          />
-          <Typography
-            variant="h1"
-            sx={{ fontSize: 'clamp(3rem,7vw,6.5rem)', lineHeight: 1.03, my: 3 }}
+        <Stack maw={640} gap="md">
+          <Group gap={6} c="blue.3">
+            <IconMapPin size={17} />
+            <Text size="sm" fw={500}>
+              Dallas, TX · Open to opportunities
+            </Text>
+          </Group>
+          <Title
+            fz="clamp(2rem, 6vw, 4rem)"
+            lh={1.1}
+            style={{ letterSpacing: '-0.045em' }}
           >
-            Matthew
-            <br />
-            <Box component="span" sx={{ color: 'primary.main' }}>
-              Eleazar
-            </Box>
-          </Typography>
-          <Typography variant="h6" component="p">
+            Matthew Eleazar
+          </Title>
+          <Text fw={500} fz={{ base: 'md', sm: 'xl' }} c="blue.2">
             Data Science · Machine Learning · Full Stack
-          </Typography>
-          <Typography color="text.secondary" sx={{ my: 2, lineHeight: 1.7 }}>
+          </Text>
+          <Text c="dark.1" size="lg" lh={1.7}>
             I build machine learning models and web apps. I’m pursuing an M.S.
             in Data Science and AI at the University of Dallas after earning my
             B.S. in Computer Science at Notre Dame.
-          </Typography>
-          <Stack
-            direction="row"
-            sx={{ gap: { xs: 0, sm: 1 }, flexWrap: 'wrap', mt: 3 }}
-          >
+          </Text>
+          <Group gap={6} mt="xs">
             <Button
-              sx={{ px: { xs: 1.5, sm: 2.5 } }}
-              component={RouterLink}
+              component={Link}
               to="/experience"
-              variant="contained"
-              endIcon={<ArrowForward />}
+              px={9}
+              rightSection={<IconArrowRight size={17} />}
             >
-              View Experience
+              Experience
             </Button>
-            <Tooltip title="GitHub">
-              <IconButton
-                href="https://github.com/lynx-zenchar"
-                aria-label="GitHub"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <GitHub />
-              </IconButton>
-            </Tooltip>
-            <Tooltip title="LinkedIn">
-              <IconButton
-                href="https://www.linkedin.com/in/matthew-eleazar-nd/"
-                aria-label="LinkedIn"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <LinkedIn />
-              </IconButton>
-            </Tooltip>
-          </Stack>
-        </Box>
-        <Box
-          sx={{
-            gridRow: { xs: 1, md: 'auto' },
-            width: '100%',
-            maxWidth: { xs: 260, md: 500 },
-            mx: 'auto',
-          }}
-        >
-          <Halo />
-        </Box>
-      </Paper>
+            {contacts.map(([name, url, icon]) => (
+              <Tooltip key={name} label={name}>
+                <ActionIcon
+                  component="a"
+                  variant="default"
+                  size={36}
+                  aria-label={name}
+                  href={url}
+                  target={name === 'Email' ? undefined : '_blank'}
+                  rel="noreferrer"
+                >
+                  {icon}
+                </ActionIcon>
+              </Tooltip>
+            ))}
+          </Group>
+        </Stack>
+        <Avatar
+          src="/mesoph.jpg"
+          alt="Matthew Eleazar"
+          radius="50%"
+          size="clamp(160px, 24vw, 290px)"
+        />
+      </Flex>
+      <Divider mb={36} />
       <Skills />
-      <Typography variant="h2" sx={{ mt: 6, mb: 2 }}>
+      <Divider my={36} />
+      <Title order={2} mb="md">
         Beyond the Code
-      </Typography>
-      <Typography color="text.secondary" sx={{ mb: 1 }}>
+      </Title>
+      <Text c="dark.1" mb="sm">
         I’m a former EMT, guitarist, and audio engineer based in Dallas, TX. I’m
         open to relocating anywhere in the US.
-      </Typography>
-      <Link href="tel:+14697207646">(469) 720-7646</Link>
+      </Text>
+      <Anchor href="tel:+14697207646">(469) 720-7646</Anchor>
     </Container>
   )
 }
