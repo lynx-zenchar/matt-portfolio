@@ -1,3 +1,4 @@
+import '../styles/Halo.css'
 // Reuse one curved fan of lines to form a radial engraving around the portrait.
 export default function Halo() {
   return (

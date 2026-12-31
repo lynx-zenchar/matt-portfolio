@@ -1,6 +1,15 @@
-// Certifications.jsx
-
-import '../styles/Certifications.css'
+import {
+  Avatar,
+  Box,
+  Button,
+  Card,
+  CardActions,
+  CardContent,
+  CardHeader,
+  Typography,
+} from '@mui/material'
+import OpenInNew from '@mui/icons-material/OpenInNew'
+import { Tags } from './Skills'
 
 const CERTS = [
   {
@@ -46,49 +55,44 @@ const CERTS = [
 
 export default function Certifications() {
   return (
-    <section className="rs" id="certifications">
-      <h2 className="rs__label">Certifications</h2>
-      <div className="certs-list">
-        {CERTS.map((c, i) => (
-          <article
-            key={i}
-            className={`cert-card ${c.placeholder ? 'cert-card--placeholder' : ''}`}
+    <Box component="section" id="certifications">
+      <Typography variant="h2" sx={{ mb: 3 }}>
+        Certifications
+      </Typography>
+      <Box
+        sx={{ display: 'grid', gridTemplateColumns: { md: '1fr 1fr' }, gap: 2 }}
+      >
+        {CERTS.map((c) => (
+          <Card
+            key={c.pdf}
+            component="article"
+            sx={{ display: 'flex', flexDirection: 'column' }}
           >
-            <span className="cert-card__icon">
-              {c.icon.endsWith('.webp') ? (
-                <img src={c.icon} alt={c.title} />
-              ) : (
-                c.icon
-              )}
-            </span>
-            <div className="cert-card__body">
-              <div className="cert-card__top">
-                <span className="cert-card__issuer">{c.issuer}</span>
-                <span className="cert-card__date">{c.date}</span>
-              </div>
-              <h3 className="cert-card__title">{c.title}</h3>
-              <p className="cert-card__desc">{c.description}</p>
-              <div className="cert-card__skills">
-                {c.skills.map((s) => (
-                  <span key={s} className="skill-tag">
-                    {s}
-                  </span>
-                ))}
-              </div>
-              {c.pdf && (
-                <a
-                  href={c.pdf}
-                  className="cert-card__verify"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  View Certificate →
-                </a>
-              )}
-            </div>
-          </article>
+            <CardHeader
+              avatar={<Avatar src={c.icon} />}
+              title={c.issuer}
+              subheader={c.date}
+            />
+            <CardContent sx={{ pt: 0, flex: 1 }}>
+              <Typography variant="h3">{c.title}</Typography>
+              <Typography color="text.secondary" sx={{ my: 2 }}>
+                {c.description}
+              </Typography>
+              <Tags items={c.skills} />
+            </CardContent>
+            <CardActions>
+              <Button
+                href={c.pdf}
+                target="_blank"
+                rel="noreferrer"
+                endIcon={<OpenInNew />}
+              >
+                View Certificate
+              </Button>
+            </CardActions>
+          </Card>
         ))}
-      </div>
-    </section>
+      </Box>
+    </Box>
   )
 }

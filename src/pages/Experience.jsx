@@ -1,6 +1,17 @@
+import {
+  Avatar,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  Container,
+  Stack,
+  Typography,
+} from '@mui/material'
+import Work from '@mui/icons-material/WorkRounded'
 import Certifications from '../components/Certifications'
-// Experience.jsx
-import '../styles/Experience.css'
+import Skills, { Tags } from '../components/Skills'
 
 const EDUCATION = [
   {
@@ -111,117 +122,110 @@ const EXPERIENCE = [
   },
 ]
 
-const SKILLS = {
-  Programming: 'Python, SQL, R, JavaScript, Bash, Java, C/C++',
-  'Data Science': 'Google BigQuery, Tableau, Pandas, Seaborn, scikit-learn',
-  'AI / ML':
-    'TensorFlow, PyTorch, Hugging Face, BERTopic, FAISS, UMAP, HDBSCAN',
-  'Software Dev':
-    'Git, Linux, React.js, Node.js, Django, Flask, RESTful APIs, SQLite, MySQL',
+function Entry({ entry }) {
+  const {
+    org,
+    school,
+    logo,
+    date,
+    title,
+    degree,
+    location,
+    gpa,
+    courses,
+    bullets,
+  } = entry
+  return (
+    <Card component="article">
+      <CardHeader
+        avatar={
+          <Avatar
+            src={logo}
+            sx={{
+              bgcolor: logo ? 'white' : 'primary.main',
+              color: 'primary.contrastText',
+              '& img': { objectFit: 'contain' },
+            }}
+          >
+            <Work />
+          </Avatar>
+        }
+        title={<Typography variant="h3">{org || school}</Typography>}
+        subheader={[date, location].filter(Boolean).join(' · ')}
+      />
+      {(title || degree) && (
+        <CardContent sx={{ pt: 0 }}>
+          <Typography variant="subtitle1" color="primary">
+            {title || degree}
+          </Typography>
+          {bullets && (
+            <Box
+              component="ul"
+              sx={{
+                pl: 2.5,
+                mb: 0,
+                color: 'text.secondary',
+                '& li': { mt: 1 },
+              }}
+            >
+              {bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </Box>
+          )}
+          {courses && (
+            <>
+              <Typography sx={{ my: 1.5 }}>
+                GPA {gpa} · Relevant coursework
+              </Typography>
+              <Tags items={courses} />
+            </>
+          )}
+        </CardContent>
+      )}
+    </Card>
+  )
 }
 
 export default function Experience() {
   return (
-    <div className="experience-page">
-      <div className="experience-wrap">
-        <div className="experience-header">
-          <div>
-            <span className="section-label">Background</span>
-            <h1>Experience</h1>
-            <div className="section-links">
-              <a href="#education">Education</a>
-              <a href="#certifications">Certifications</a>
-              <a href="#skills">Skills</a>
-            </div>
-          </div>
-        </div>
-
-        {/* Experience */}
-        <section className="rs">
-          <h2 className="rs__label">Work Experience</h2>
-          <div className="timeline">
-            {EXPERIENCE.map((exp, i) => (
-              <div key={i} className="tl-item">
-                <div className="tl-item__dot" />
-                <div className="tl-item__body">
-                  <div className="tl-item__row">
-                    <div className="tl-item__org-wrap">
-                      {exp.logo && (
-                        <img src={exp.logo} alt="" className="tl-item__logo" />
-                      )}
-                      <span className="tl-item__org">{exp.org}</span>
-                    </div>
-                    {exp.date && (
-                      <span className="tl-item__date">{exp.date}</span>
-                    )}
-                  </div>
-                  {exp.title && <h3 className="tl-item__title">{exp.title}</h3>}
-                  {exp.location && (
-                    <p className="tl-item__sub">{exp.location}</p>
-                  )}
-                  {exp.bullets && (
-                    <ul className="tl-item__bullets">
-                      {exp.bullets.map((b) => (
-                        <li key={b}>{b}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </div>
+    <Container sx={{ py: 6 }}>
+      <Typography variant="h1">Experience</Typography>
+      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: 3 }}>
+        {['Education', 'Certifications', 'Skills'].map((label) => (
+          <Button
+            variant="outlined"
+            key={label}
+            href={'#' + label.toLowerCase()}
+          >
+            {label}
+          </Button>
+        ))}
+      </Stack>
+      <Stack spacing={6} sx={{ mt: 5 }}>
+        <Box component="section">
+          <Typography variant="h2" sx={{ mb: 3 }}>
+            Work Experience
+          </Typography>
+          <Stack spacing={2}>
+            {EXPERIENCE.map((entry) => (
+              <Entry key={entry.org} entry={entry} />
             ))}
-          </div>
-        </section>
-
-        <section className="rs" id="education">
-          <h2 className="rs__label">Education</h2>
-          <div className="timeline">
-            {EDUCATION.map((e, i) => (
-              <div key={i} className="tl-item">
-                <div className="tl-item__dot" />
-                <div className="tl-item__body">
-                  <div className="tl-item__row">
-                    <div className="tl-item__org-wrap">
-                      <img
-                        src={e.logo}
-                        alt={e.school}
-                        className="tl-item__logo"
-                      />
-                      <span className="tl-item__org">{e.school}</span>
-                    </div>
-                    <span className="tl-item__date">{e.date}</span>
-                  </div>
-                  <h3 className="tl-item__title">{e.degree}</h3>
-                  <p className="tl-item__sub">
-                    {e.location} · GPA: {e.gpa}
-                  </p>
-                  <div className="tag-row">
-                    <p className="tl-item__sub">Relevant Coursework:</p>
-                    {e.courses.map((c) => (
-                      <span key={c} className="skill-tag">
-                        {c}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
+          </Stack>
+        </Box>
+        <Box component="section" id="education">
+          <Typography variant="h2" sx={{ mb: 3 }}>
+            Education
+          </Typography>
+          <Stack spacing={2}>
+            {EDUCATION.map((entry) => (
+              <Entry key={entry.school} entry={entry} />
             ))}
-          </div>
-        </section>
-
+          </Stack>
+        </Box>
         <Certifications />
-
-        <section className="rs" id="skills">
-          <h2 className="rs__label">Technical Skills</h2>
-          <div className="skills-tbl">
-            {Object.entries(SKILLS).map(([cat, val]) => (
-              <div key={cat} className="skills-tbl__row">
-                <span className="skills-tbl__cat">{cat}</span>
-                <span className="skills-tbl__val">{val}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-      </div>
-    </div>
+        <Skills />
+      </Stack>
+    </Container>
   )
 }
