@@ -40,7 +40,7 @@
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%,320px), 1fr));
   gap: 1.1rem;
 }
 
@@ -127,8 +127,8 @@
   font-family: var(--font-mono);
   font-size: 0.78rem;
   padding: 0.22rem 0.65rem;
-  background: rgba(247, 201, 72, 0.08);
-  border: 1px solid rgba(247, 201, 72, 0.25);
+  background: rgba(63, 147, 251, 0.08);
+  border: 1px solid rgba(63, 147, 251, 0.25);
   border-radius: 4px;
   color: var(--accent);
 }

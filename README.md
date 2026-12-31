@@ -1,6 +1,6 @@
 # Matthew Eleazar — Portfolio
  
-Personal portfolio site built with React + Vite. Features pages for Home, Resume, Projects, and Certifications.
+Personal portfolio site built with React + Vite. Features pages for Home, Experience (including certifications), and Projects.
  
 **Live:** [matteleazar.tech](https://matteleazar.tech)
  
@@ -8,10 +8,10 @@ Personal portfolio site built with React + Vite. Features pages for Home, Resume
  
 ## Tech Stack
  
-- **Framework:** React 18 + Vite
+- **Framework:** React 19 + Vite
 - **Routing:** React Router DOM
-- **Styling:** Plain CSS with CSS variables
-- **Fonts:** Outfit, JetBrains Mono (Google Fonts)
+- **Styling:** shadcn/ui, Tailwind CSS and CSS variables
+- **Fonts:** Outfit, JetBrains Mono (self-hosted via Fontsource)
 - **Deployment:** Vercel
  
 ---
@@ -22,9 +22,12 @@ Personal portfolio site built with React + Vite. Features pages for Home, Resume
 # Install dependencies
 npm install
  
-# Start dev server (http://localhost:5173)
+# Start dev server (http://localhost:5800)
 npm run dev
  
+# Preview on a trusted local network using the Network URL Vite prints
+npm run dev -- --host 0.0.0.0
+
 # Production build
 npm run build
  
@@ -39,19 +42,21 @@ npm run preview
 ```
 src/
 ├── components/
+│   ├── Certifications.jsx
+│   ├── Halo.jsx
+│   ├── ui/
 │   ├── Navbar.jsx
 │   └── Footer.jsx
 ├── pages/
 │   ├── Home.jsx
-│   ├── Resume.jsx
-│   ├── Projects.jsx
-│   └── Certifications.jsx
+│   ├── Experience.jsx
+│   └── Projects.jsx
 ├── styles/
 │   ├── global.css
 │   ├── Navbar.css
 │   ├── Footer.css
 │   ├── Home.css
-│   ├── Resume.css
+│   ├── Experience.css
 │   ├── Projects.css
 │   └── Certifications.css
 ├── App.jsx
@@ -65,10 +70,10 @@ src/
 | What | Where |
 |---|---|
 | Personal info / bio | `src/pages/Home.jsx` |
-| Experience & education | `src/pages/Resume.jsx` |
+| Experience & education | `src/pages/Experience.jsx` |
 | Projects | `src/pages/Projects.jsx` |
-| Certifications | `src/pages/Certifications.jsx` |
-| Profile photo | `public/profile.jpg` |
+| Certifications | `src/components/Certifications.jsx` |
+| Profile photo | `public/mesoph.jpg` |
 | Color theme | `--accent` in `src/styles/global.css` |
  
 ---

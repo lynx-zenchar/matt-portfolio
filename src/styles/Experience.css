@@ -1,15 +1,15 @@
-.resume-page {
+.experience-page {
   padding-top: 4.5rem;
   min-height: 100vh;
 }
 
-.resume-wrap {
+.experience-wrap {
   max-width: 860px;
   margin: 0 auto;
   padding: 4rem 2rem 6rem;
 }
 
-.resume-header {
+.experience-header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -18,7 +18,7 @@
   margin-bottom: 4rem;
 }
 
-.resume-header h1 {
+.experience-header h1 {
   font-size: 3rem;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -69,7 +69,7 @@
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px rgba(247,201,72,0.4);
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px rgba(63,147,251,0.4);
 }
 
 .tl-item__row {
@@ -180,7 +180,7 @@
 }
 
 @media (max-width: 600px) {
-  .resume-header { flex-direction: column; align-items: flex-start; }
+  .experience-header { flex-direction: column; align-items: flex-start; }
   .skills-tbl__row { grid-template-columns: 1fr; gap: 0.25rem; }
   .tl-item__row { flex-direction: column; align-items: flex-start; }
 }

@@ -175,6 +175,7 @@ export default function Projects() {
 
                     {p.github && (
                       <a
+                        aria-label={`View ${p.title} on GitHub`}
                         href={p.github}
                         target="_blank"
                         rel="noreferrer"

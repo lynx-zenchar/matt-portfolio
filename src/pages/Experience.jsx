@@ -1,5 +1,6 @@
-// Resume.jsx
-import '../styles/Resume.css'
+import Certifications from '../components/Certifications'
+// Experience.jsx
+import '../styles/Experience.css'
 
 const EDUCATION = [
   {
@@ -9,7 +10,12 @@ const EDUCATION = [
     degree: 'M.S. Data Science and AI',
     date: 'Expected May 2027',
     gpa: '4.0',
-    courses: ['SQL Programming & ML', 'Programming with AI', 'Data Visualization', 'Quantitative Methods'],
+    courses: [
+      'SQL Programming & ML',
+      'Programming with AI',
+      'Data Visualization',
+      'Quantitative Methods',
+    ],
   },
   {
     school: 'University of Notre Dame',
@@ -18,11 +24,21 @@ const EDUCATION = [
     degree: 'B.S. Computer Science; Minor in Philosophy',
     date: 'May 2025',
     gpa: '3.3',
-    courses: ['Design & Analysis of Algorithms', 'Data Structures', 'Database Concepts', 'Probability & Statistics', 'Theory of Computing', 'Modern Web Development', 'Computer Architecture', 'Logic Design'],
+    courses: [
+      'Design & Analysis of Algorithms',
+      'Data Structures',
+      'Database Concepts',
+      'Probability & Statistics',
+      'Theory of Computing',
+      'Modern Web Development',
+      'Computer Architecture',
+      'Logic Design',
+    ],
   },
 ]
 
 const EXPERIENCE = [
+  { org: 'SFMG' },
   {
     title: 'Graduate Student Technical Analytics Assistant',
     org: 'University of Dallas, eLearning Dept.',
@@ -96,26 +112,67 @@ const EXPERIENCE = [
 ]
 
 const SKILLS = {
-  'Programming':  'Python, SQL, R, JavaScript, Bash, Java, C/C++',
+  Programming: 'Python, SQL, R, JavaScript, Bash, Java, C/C++',
   'Data Science': 'Google BigQuery, Tableau, Pandas, Seaborn, scikit-learn',
-  'AI / ML':      'TensorFlow, PyTorch, Hugging Face, BERTopic, FAISS, UMAP, HDBSCAN',
-  'Software Dev': 'Git, Linux, React.js, Node.js, Django, Flask, RESTful APIs, SQLite, MySQL',
+  'AI / ML':
+    'TensorFlow, PyTorch, Hugging Face, BERTopic, FAISS, UMAP, HDBSCAN',
+  'Software Dev':
+    'Git, Linux, React.js, Node.js, Django, Flask, RESTful APIs, SQLite, MySQL',
 }
 
-export default function Resume() {
+export default function Experience() {
   return (
-    <div className="resume-page">
-      <div className="resume-wrap">
-
-        <div className="resume-header">
+    <div className="experience-page">
+      <div className="experience-wrap">
+        <div className="experience-header">
           <div>
-            <span className="section-label">Curriculum Vitae</span>
-            <h1>Resume</h1>
+            <span className="section-label">Background</span>
+            <h1>Experience</h1>
+            <div className="section-links">
+              <a href="#education">Education</a>
+              <a href="#certifications">Certifications</a>
+              <a href="#skills">Skills</a>
+            </div>
           </div>
         </div>
 
-        {/* Education */}
+        {/* Experience */}
         <section className="rs">
+          <h2 className="rs__label">Work Experience</h2>
+          <div className="timeline">
+            {EXPERIENCE.map((exp, i) => (
+              <div key={i} className="tl-item">
+                <div className="tl-item__dot" />
+                <div className="tl-item__body">
+                  <div className="tl-item__row">
+                    <div className="tl-item__org-wrap">
+                      {exp.logo && (
+                        <img src={exp.logo} alt="" className="tl-item__logo" />
+                      )}
+                      <span className="tl-item__org">{exp.org}</span>
+                    </div>
+                    {exp.date && (
+                      <span className="tl-item__date">{exp.date}</span>
+                    )}
+                  </div>
+                  {exp.title && <h3 className="tl-item__title">{exp.title}</h3>}
+                  {exp.location && (
+                    <p className="tl-item__sub">{exp.location}</p>
+                  )}
+                  {exp.bullets && (
+                    <ul className="tl-item__bullets">
+                      {exp.bullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="rs" id="education">
           <h2 className="rs__label">Education</h2>
           <div className="timeline">
             {EDUCATION.map((e, i) => (
@@ -124,16 +181,26 @@ export default function Resume() {
                 <div className="tl-item__body">
                   <div className="tl-item__row">
                     <div className="tl-item__org-wrap">
-                        <img src={e.logo} alt={e.school} className="tl-item__logo" />
-                        <span className="tl-item__org">{e.school}</span>
+                      <img
+                        src={e.logo}
+                        alt={e.school}
+                        className="tl-item__logo"
+                      />
+                      <span className="tl-item__org">{e.school}</span>
                     </div>
                     <span className="tl-item__date">{e.date}</span>
-                    </div>
+                  </div>
                   <h3 className="tl-item__title">{e.degree}</h3>
-                  <p className="tl-item__sub">{e.location} · GPA: {e.gpa}</p>
+                  <p className="tl-item__sub">
+                    {e.location} · GPA: {e.gpa}
+                  </p>
                   <div className="tag-row">
-                  <p className="tl-item__sub">Relevant Coursework:</p>
-                    {e.courses.map(c => <span key={c} className="skill-tag">{c}</span>)}
+                    <p className="tl-item__sub">Relevant Coursework:</p>
+                    {e.courses.map((c) => (
+                      <span key={c} className="skill-tag">
+                        {c}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -141,34 +208,9 @@ export default function Resume() {
           </div>
         </section>
 
-        {/* Experience */}
-        <section className="rs">
-          <h2 className="rs__label">Experience</h2>
-          <div className="timeline">
-            {EXPERIENCE.map((exp, i) => (
-              <div key={i} className="tl-item">
-                <div className="tl-item__dot" />
-                <div className="tl-item__body">
-                  <div className="tl-item__row">
-                    <div className="tl-item__org-wrap">
-                        <img src={exp.logo} alt={exp.org} className="tl-item__logo" />
-                        <span className="tl-item__org">{exp.org}</span>
-                    </div>
-                    <span className="tl-item__date">{exp.date}</span>
-                    </div>
-                  <h3 className="tl-item__title">{exp.title}</h3>
-                  <p className="tl-item__sub">{exp.location}</p>
-                  <ul className="tl-item__bullets">
-                    {exp.bullets.map((b, j) => <li key={j}>{b}</li>)}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        <Certifications />
 
-        {/* Skills */}
-        <section className="rs">
+        <section className="rs" id="skills">
           <h2 className="rs__label">Technical Skills</h2>
           <div className="skills-tbl">
             {Object.entries(SKILLS).map(([cat, val]) => (
@@ -179,7 +221,6 @@ export default function Resume() {
             ))}
           </div>
         </section>
-
       </div>
     </div>
   )

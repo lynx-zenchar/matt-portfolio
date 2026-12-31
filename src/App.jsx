@@ -1,23 +1,46 @@
 // App.jsx
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Navigate, useLocation, Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
-import Resume from './pages/Resume'
+import Experience from './pages/Experience'
 import Projects from './pages/Projects'
-import Certifications from './pages/Certifications'
-import { Analytics } from '@vercel/analytics/react'
+import { useEffect } from 'react'
+
+function ScrollToSection() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    const section = document.getElementById(hash.slice(1))
+    if (!section) {
+      window.scrollTo(0, 0)
+      return
+    }
+    // Wait for the final text metrics before positioning the anchor.
+    let active = true
+    const frame = requestAnimationFrame(async () => {
+      await document.fonts.ready
+      if (active) section.scrollIntoView()
+    })
+    return () => {
+      active = false
+      cancelAnimationFrame(frame)
+    }
+  }, [pathname, hash])
+  return null
+}
 
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToSection />
       <Navbar />
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/resume" element={<Resume />} />
+          <Route path="/experience" element={<Experience />} />
           <Route path="/projects" element={<Projects />} />
-          <Route path="/certifications" element={<Certifications />} />
+          <Route path="/resume" element={<Navigate replace to="/experience" />} />
+          <Route path="/certifications" element={<Navigate replace to="/experience#certifications" />} />
         </Routes>
       </main>
       <Footer />
