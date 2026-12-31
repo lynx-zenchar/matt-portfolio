@@ -1,10 +1,4 @@
-import { Tile, Tag } from '@carbon/react'
-import {
-  Code,
-  ChartColumn,
-  MachineLearning,
-  ApplicationWeb,
-} from '@carbon/icons-react'
+import { Label } from '@primer/react'
 
 const SKILL_CATEGORIES = {
   Programming: ['Python', 'SQL', 'R', 'JavaScript', 'Bash', 'Java', 'C/C++'],
@@ -41,15 +35,13 @@ const SKILL_CATEGORIES = {
   ],
 }
 
-const icons = [Code, ChartColumn, MachineLearning, ApplicationWeb]
-
 export function Tags({ items }) {
   return (
     <div className="tags">
-      {items.map((value) => (
-        <Tag key={value} type="gray" size="sm">
-          {value}
-        </Tag>
+      {items.map((item) => (
+        <Label key={item} variant="accent">
+          {item}
+        </Label>
       ))}
     </div>
   )
@@ -59,17 +51,13 @@ export default function Skills() {
   return (
     <section id="skills">
       <h2>Technical Skills</h2>
-      <div className="tiles skills">
-        {Object.entries(SKILL_CATEGORIES).map(([label, items], index) => {
-          const Icon = icons[index]
-          return (
-            <Tile key={label}>
-              <Icon size={32} />
-              <h3>{label}</h3>
-              <p>{items.join(' · ')}</p>
-            </Tile>
-          )
-        })}
+      <div className="skills">
+        {Object.entries(SKILL_CATEGORIES).map(([label, items]) => (
+          <div key={label}>
+            <h3>{label}</h3>
+            <Tags items={items} />
+          </div>
+        ))}
       </div>
     </section>
   )

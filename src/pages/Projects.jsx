@@ -1,5 +1,4 @@
-import { Link, Button, Tile, UnorderedList, ListItem } from '@carbon/react'
-import { LogoGithub, Launch } from '@carbon/icons-react'
+import { Link, LinkButton } from '@primer/react'
 import { Tags } from '../components/Skills'
 
 const PROJECTS = [
@@ -211,46 +210,39 @@ const categories = {
 
 function ProjectCard({ project: p }) {
   return (
-    <Tile>
+    <article className="card">
       {p.image && <img className="preview" src={p.image} alt={p.title} />}
       <p className="meta">
         {p.type} · {p.date}
       </p>
       <h3>{p.title}</h3>
       <p>{p.description}</p>
-      <UnorderedList>
+      <ul>
         {p.highlights.map((h) => (
-          <ListItem key={h}>{h}</ListItem>
+          <li key={h}>{h}</li>
         ))}
-      </UnorderedList>
+      </ul>
       <Tags items={p.tags} />
       {(p.github || p.demo) && (
         <div className="actions">
           {p.github && (
-            <Button
-              kind="tertiary"
-              renderIcon={LogoGithub}
+            <LinkButton
               href={p.github}
               target="_blank"
               rel="noreferrer"
               aria-label={`View ${p.title} on GitHub`}
             >
               GitHub
-            </Button>
+            </LinkButton>
           )}
           {p.demo && (
-            <Button
-              renderIcon={Launch}
-              href={p.demo}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <LinkButton href={p.demo} target="_blank" rel="noreferrer">
               Live Demo
-            </Button>
+            </LinkButton>
           )}
         </div>
       )}
-    </Tile>
+    </article>
   )
 }
 

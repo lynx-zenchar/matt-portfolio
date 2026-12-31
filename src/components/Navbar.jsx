@@ -1,46 +1,45 @@
+import { UnderlineNav, LinkButton } from '@primer/react'
 import {
-  Header,
-  HeaderName,
-  HeaderNavigation,
-  HeaderMenuItem,
-  SkipToContent,
-} from '@carbon/react'
+  BookIcon,
+  BriefcaseIcon,
+  RepoIcon,
+  MailIcon,
+} from '@primer/octicons-react'
 import { Link, useLocation } from 'react-router-dom'
-import { Email } from '@carbon/icons-react'
-
-const pages = {
-  '/': 'Home',
-  '/experience': 'Experience',
-  '/projects': 'Projects',
-}
 
 export default function Navbar() {
   const { pathname } = useLocation()
   return (
-    <Header aria-label="Matthew Eleazar">
-      <SkipToContent href="#main" />
-      <HeaderName as={Link} to="/" prefix="" aria-label="Matthew Eleazar home">
-        ME
-      </HeaderName>
-      <HeaderNavigation aria-label="Portfolio">
-        {Object.entries(pages).map(([path, label]) => (
-          <HeaderMenuItem
+    <header className="masthead">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <div className="bar">
+        <Link to="/">Matthew Eleazar</Link>
+        <LinkButton
+          href="mailto:matteleazar@gmail.com"
+          leadingVisual={MailIcon}
+        >
+          Contact
+        </LinkButton>
+      </div>
+      <UnderlineNav aria-label="Portfolio" variant="flush">
+        {[
+          ['/', 'Home', BookIcon],
+          ['/experience', 'Experience', BriefcaseIcon],
+          ['/projects', 'Projects', RepoIcon],
+        ].map(([path, label, icon]) => (
+          <UnderlineNav.Item
             key={path}
             as={Link}
             to={path}
+            icon={icon}
             aria-current={pathname === path ? 'page' : undefined}
           >
             {label}
-          </HeaderMenuItem>
+          </UnderlineNav.Item>
         ))}
-      </HeaderNavigation>
-      <a
-        className="contact"
-        href="mailto:matteleazar@gmail.com"
-        aria-label="Email Matthew"
-      >
-        Contact <Email size={20} />
-      </a>
-    </Header>
+      </UnderlineNav>
+    </header>
   )
 }

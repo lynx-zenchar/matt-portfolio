@@ -1,5 +1,4 @@
-import { Button, Tile } from '@carbon/react'
-import { Launch } from '@carbon/icons-react'
+import { LinkButton } from '@primer/react'
 import { Tags } from './Skills'
 
 const CERTS = [
@@ -50,7 +49,7 @@ export default function Certifications() {
       <h2>Certifications</h2>
       <div className="tiles">
         {CERTS.map((c) => (
-          <Tile key={c.pdf}>
+          <article className="card" key={c.pdf}>
             <p className="meta">
               <img width="24" height="24" src={c.icon} alt="" />
               {c.issuer} · {c.date}
@@ -59,17 +58,16 @@ export default function Certifications() {
             <p>{c.description}</p>
             <Tags items={c.skills} />
             <div className="actions">
-              <Button
+              <LinkButton
                 href={c.pdf}
-                kind="tertiary"
+
                 target="_blank"
                 rel="noreferrer"
-                renderIcon={Launch}
               >
                 View Certificate
-              </Button>
+              </LinkButton>
             </div>
-          </Tile>
+          </article>
         ))}
       </div>
     </section>

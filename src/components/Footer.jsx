@@ -1,4 +1,4 @@
-import { Link } from '@carbon/react'
+import { Link } from '@primer/react'
 
 export default function Footer() {
   return (

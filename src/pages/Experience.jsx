@@ -1,5 +1,5 @@
-import { Link, UnorderedList, ListItem } from '@carbon/react'
-import { Portfolio } from '@carbon/icons-react'
+import { Link } from '@primer/react'
+import { BriefcaseIcon } from '@primer/octicons-react'
 import Certifications from '../components/Certifications'
 import Skills, { Tags } from '../components/Skills'
 
@@ -127,7 +127,7 @@ function Entry({ entry }) {
   } = entry
   return (
     <article className="entry">
-      {logo ? <img src={logo} alt="" /> : <Portfolio size={32} />}
+      {logo ? <img src={logo} alt="" /> : <BriefcaseIcon size={32} />}
       <div>
         <h3>{org || school}</h3>
         {date && (
@@ -137,11 +137,11 @@ function Entry({ entry }) {
         )}
         {(title || degree) && <p className="role">{title || degree}</p>}
         {bullets && (
-          <UnorderedList>
+          <ul>
             {bullets.map((b) => (
-              <ListItem key={b}>{b}</ListItem>
+              <li key={b}>{b}</li>
             ))}
-          </UnorderedList>
+          </ul>
         )}
         {courses && (
           <>
