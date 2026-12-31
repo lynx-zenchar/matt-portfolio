@@ -1,5 +1,11 @@
 // App.jsx
-import { BrowserRouter, Navigate, useLocation, Routes, Route } from 'react-router-dom'
+import {
+  BrowserRouter,
+  Navigate,
+  useLocation,
+  Routes,
+  Route,
+} from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -34,13 +40,19 @@ export default function App() {
     <BrowserRouter>
       <ScrollToSection />
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/experience" element={<Experience />} />
           <Route path="/projects" element={<Projects />} />
-          <Route path="/resume" element={<Navigate replace to="/experience" />} />
-          <Route path="/certifications" element={<Navigate replace to="/experience#certifications" />} />
+          <Route
+            path="/resume"
+            element={<Navigate replace to="/experience" />}
+          />
+          <Route
+            path="/certifications"
+            element={<Navigate replace to="/experience#certifications" />}
+          />
         </Routes>
       </main>
       <Footer />

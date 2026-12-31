@@ -1,15 +1,5 @@
-import {
-  Anchor,
-  Avatar,
-  Container,
-  Divider,
-  Group,
-  List,
-  Stack,
-  Text,
-  Title,
-} from '@mantine/core'
-import { IconBriefcase } from '@tabler/icons-react'
+import { Link, UnorderedList, ListItem } from '@carbon/react'
+import { Portfolio } from '@carbon/icons-react'
 import Certifications from '../components/Certifications'
 import Skills, { Tags } from '../components/Skills'
 
@@ -136,84 +126,59 @@ function Entry({ entry }) {
     bullets,
   } = entry
   return (
-    <Stack component="article" gap="sm">
-      <Group wrap="nowrap">
-        <Avatar
-          src={logo}
-          alt=""
-          size={48}
-          radius="md"
-          bg={logo ? 'white' : 'blue.8'}
-          c="blue.2"
-          styles={{ image: { objectFit: 'contain', padding: 3 } }}
-        >
-          <IconBriefcase />
-        </Avatar>
-        <Stack gap={2}>
-          <Title order={3} size="lg">
-            {org || school}
-          </Title>
-          {date && (
-            <Text size="sm" c="dimmed">
-              {date} · {location}
-            </Text>
-          )}
-        </Stack>
-      </Group>
-      {(title || degree) && (
-        <Text c="blue.2" fw={600}>
-          {title || degree}
-        </Text>
-      )}
-      {bullets && (
-        <List spacing="xs" c="dark.1">
-          {bullets.map((b) => (
-            <List.Item key={b}>{b}</List.Item>
-          ))}
-        </List>
-      )}
-      {courses && (
-        <>
-          <Text>GPA {gpa} · Relevant coursework</Text>
-          <Tags items={courses} />
-        </>
-      )}
-    </Stack>
+    <article className="entry">
+      {logo ? <img src={logo} alt="" /> : <Portfolio size={32} />}
+      <div>
+        <h3>{org || school}</h3>
+        {date && (
+          <p className="meta">
+            {date} · {location}
+          </p>
+        )}
+        {(title || degree) && <p className="role">{title || degree}</p>}
+        {bullets && (
+          <UnorderedList>
+            {bullets.map((b) => (
+              <ListItem key={b}>{b}</ListItem>
+            ))}
+          </UnorderedList>
+        )}
+        {courses && (
+          <>
+            <p>GPA {gpa} · Relevant coursework</p>
+            <Tags items={courses} />
+          </>
+        )}
+      </div>
+    </article>
   )
 }
 
 export default function Experience() {
   return (
-    <Container py={48}>
-      <Stack gap={36}>
-        <Stack gap="sm">
-          <Title>Experience</Title>
-          <Group>
-            {['Education', 'Certifications', 'Skills'].map((label) => (
-              <Anchor key={label} href={'#' + label.toLowerCase()}>
-                {label}
-              </Anchor>
-            ))}
-          </Group>
-        </Stack>
-        <Stack component="section" gap="xl">
-          <Title order={2}>Work Experience</Title>
-          {EXPERIENCE.map((entry) => (
-            <Entry key={entry.org} entry={entry} />
-          ))}
-        </Stack>
-        <Divider />
-        <Stack component="section" id="education" gap="xl">
-          <Title order={2}>Education</Title>
-          {EDUCATION.map((entry) => (
-            <Entry key={entry.school} entry={entry} />
-          ))}
-        </Stack>
-        <Divider />
-        <Certifications />
-        <Divider />
-        <Skills />
-      </Stack>
-    </Container>
+    <>
+      <h1>Experience</h1>
+      <nav className="links" aria-label="Experience sections">
+        {['Education', 'Certifications', 'Skills'].map((label) => (
+          <Link key={label} href={'#' + label.toLowerCase()}>
+            {label}
+          </Link>
+        ))}
+      </nav>
+      <section>
+        <h2>Work Experience</h2>
+        {EXPERIENCE.map((entry) => (
+          <Entry key={entry.org} entry={entry} />
+        ))}
+      </section>
+      <section id="education">
+        <h2>Education</h2>
+        {EDUCATION.map((entry) => (
+          <Entry key={entry.school} entry={entry} />
+        ))}
+      </section>
+      <Certifications />
+      <Skills />
+    </>
   )
 }

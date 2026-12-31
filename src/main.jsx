@@ -1,15 +1,14 @@
-// main.jsx
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@mantine/core/styles.css'
-import { MantineProvider } from '@mantine/core'
-import theme from './theme'
+import '@fontsource/ibm-plex-sans/latin-300.css'
+import '@fontsource/ibm-plex-sans/latin-400.css'
+import '@fontsource/ibm-plex-sans/latin-600.css'
+import '@fontsource/ibm-plex-mono/latin-400.css'
+import './portfolio.scss'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <MantineProvider theme={theme} forceColorScheme="dark">
-      <App />
-    </MantineProvider>
+    <App />
   </StrictMode>,
 )

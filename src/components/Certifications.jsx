@@ -1,14 +1,5 @@
-import {
-  Avatar,
-  Button,
-  Card,
-  Group,
-  SimpleGrid,
-  Stack,
-  Text,
-  Title,
-} from '@mantine/core'
-import { IconExternalLink } from '@tabler/icons-react'
+import { Button, Tile } from '@carbon/react'
+import { Launch } from '@carbon/icons-react'
 import { Tags } from './Skills'
 
 const CERTS = [
@@ -55,38 +46,32 @@ const CERTS = [
 
 export default function Certifications() {
   return (
-    <Stack component="section" id="certifications">
-      <Title order={2}>Certifications</Title>
-      <SimpleGrid cols={{ base: 1, sm: 2 }}>
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <div className="tiles">
         {CERTS.map((c) => (
-          <Card component="article" key={c.pdf} withBorder padding="lg">
-            <Group gap="xs">
-              <Avatar src={c.icon} size="sm" alt="" />
-              <Text size="sm" c="dimmed">
-                {c.issuer} · {c.date}
-              </Text>
-            </Group>
-            <Title order={3} size="lg" my="sm">
-              {c.title}
-            </Title>
-            <Text mb="sm">{c.description}</Text>
+          <Tile key={c.pdf}>
+            <p className="meta">
+              <img width="24" height="24" src={c.icon} alt="" />
+              {c.issuer} · {c.date}
+            </p>
+            <h3>{c.title}</h3>
+            <p>{c.description}</p>
             <Tags items={c.skills} />
-            <Group mt="auto" pt="md">
+            <div className="actions">
               <Button
-                component="a"
                 href={c.pdf}
-                variant="filled"
-                color="blue.7"
+                kind="tertiary"
                 target="_blank"
                 rel="noreferrer"
-                rightSection={<IconExternalLink size={17} />}
+                renderIcon={Launch}
               >
                 View Certificate
               </Button>
-            </Group>
-          </Card>
+            </div>
+          </Tile>
         ))}
-      </SimpleGrid>
-    </Stack>
+      </div>
+    </section>
   )
 }

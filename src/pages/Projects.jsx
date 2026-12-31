@@ -1,17 +1,5 @@
-import {
-  Anchor,
-  Button,
-  Card,
-  Container,
-  Group,
-  Image,
-  List,
-  SimpleGrid,
-  Stack,
-  Text,
-  Title,
-} from '@mantine/core'
-import { IconBrandGithub, IconExternalLink } from '@tabler/icons-react'
+import { Link, Button, Tile, UnorderedList, ListItem } from '@carbon/react'
+import { LogoGithub, Launch } from '@carbon/icons-react'
 import { Tags } from '../components/Skills'
 
 const PROJECTS = [
@@ -223,32 +211,25 @@ const categories = {
 
 function ProjectCard({ project: p }) {
   return (
-    <Card component="article" withBorder padding="lg">
-      {p.image && (
-        <Card.Section mb="md">
-          <Image src={p.image} alt={p.title} h={180} />
-        </Card.Section>
-      )}
-      <Stack gap="sm">
-        <Text size="sm" c="blue.3">
-          {p.type} · {p.date}
-        </Text>
-        <Title order={3}>{p.title}</Title>
-        <Text c="dark.1">{p.description}</Text>
-        <List spacing={4} size="sm">
-          {p.highlights.map((h) => (
-            <List.Item key={h}>{h}</List.Item>
-          ))}
-        </List>
-        <Tags items={p.tags} />
-      </Stack>
+    <Tile>
+      {p.image && <img className="preview" src={p.image} alt={p.title} />}
+      <p className="meta">
+        {p.type} · {p.date}
+      </p>
+      <h3>{p.title}</h3>
+      <p>{p.description}</p>
+      <UnorderedList>
+        {p.highlights.map((h) => (
+          <ListItem key={h}>{h}</ListItem>
+        ))}
+      </UnorderedList>
+      <Tags items={p.tags} />
       {(p.github || p.demo) && (
-        <Group mt="auto" pt="lg" gap="xs">
+        <div className="actions">
           {p.github && (
             <Button
-              component="a"
-              variant="default"
-              leftSection={<IconBrandGithub size={18} />}
+              kind="tertiary"
+              renderIcon={LogoGithub}
               href={p.github}
               target="_blank"
               rel="noreferrer"
@@ -259,10 +240,7 @@ function ProjectCard({ project: p }) {
           )}
           {p.demo && (
             <Button
-              component="a"
-              variant="filled"
-              color="blue.7"
-              rightSection={<IconExternalLink size={17} />}
+              renderIcon={Launch}
               href={p.demo}
               target="_blank"
               rel="noreferrer"
@@ -270,33 +248,33 @@ function ProjectCard({ project: p }) {
               Live Demo
             </Button>
           )}
-        </Group>
+        </div>
       )}
-    </Card>
+    </Tile>
   )
 }
 
 export default function Projects() {
   return (
-    <Container py={48}>
-      <Title>Projects</Title>
-      <Group mt="sm">
+    <>
+      <h1>Projects</h1>
+      <nav className="links" aria-label="Project categories">
         {Object.entries(categories).map(([id, label]) => (
-          <Anchor key={id} href={'#' + id}>
+          <Link key={id} href={'#' + id}>
             {label}
-          </Anchor>
+          </Link>
         ))}
-      </Group>
+      </nav>
       {Object.entries(categories).map(([id, label]) => (
-        <Stack component="section" key={id} id={id} mt={36}>
-          <Title order={2}>{label}</Title>
-          <SimpleGrid cols={{ base: 1, sm: 2 }}>
+        <section key={id} id={id}>
+          <h2>{label}</h2>
+          <div className="tiles">
             {PROJECTS.filter((p) => p.category === label).map((p) => (
               <ProjectCard key={p.title} project={p} />
             ))}
-          </SimpleGrid>
-        </Stack>
+          </div>
+        </section>
       ))}
-    </Container>
+    </>
   )
 }

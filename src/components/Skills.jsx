@@ -1,10 +1,10 @@
-import { Box, Flex, Group, Stack, Text, Title } from '@mantine/core'
+import { Tile, Tag } from '@carbon/react'
 import {
-  IconCode,
-  IconChartBar,
-  IconBrain,
-  IconStack,
-} from '@tabler/icons-react'
+  Code,
+  ChartColumn,
+  MachineLearning,
+  ApplicationWeb,
+} from '@carbon/icons-react'
 
 const SKILL_CATEGORIES = {
   Programming: ['Python', 'SQL', 'R', 'JavaScript', 'Bash', 'Java', 'C/C++'],
@@ -41,38 +41,36 @@ const SKILL_CATEGORIES = {
   ],
 }
 
-const icons = [IconCode, IconChartBar, IconBrain, IconStack]
+const icons = [Code, ChartColumn, MachineLearning, ApplicationWeb]
 
 export function Tags({ items }) {
   return (
-    <Text size="sm" c="dark.1" lh={1.8}>
-      {items.join(' · ')}
-    </Text>
+    <div className="tags">
+      {items.map((value) => (
+        <Tag key={value} type="gray" size="sm">
+          {value}
+        </Tag>
+      ))}
+    </div>
   )
 }
 
 export default function Skills() {
   return (
-    <Stack component="section" id="skills" gap="lg">
-      <Title order={2}>Technical Skills</Title>
-      {Object.entries(SKILL_CATEGORIES).map(([label, items], i) => {
-        const Icon = icons[i]
-        return (
-          <Flex
-            key={label}
-            gap={{ base: 6, sm: 'xl' }}
-            direction={{ base: 'column', sm: 'row' }}
-          >
-            <Group gap="sm" w={260} style={{ flexShrink: 0 }}>
-              <Icon size={22} color="var(--mantine-color-blue-4)" />
-              <Text fw={600}>{label}</Text>
-            </Group>
-            <Box>
-              <Tags items={items} />
-            </Box>
-          </Flex>
-        )
-      })}
-    </Stack>
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div className="tiles skills">
+        {Object.entries(SKILL_CATEGORIES).map(([label, items], index) => {
+          const Icon = icons[index]
+          return (
+            <Tile key={label}>
+              <Icon size={32} />
+              <h3>{label}</h3>
+              <p>{items.join(' · ')}</p>
+            </Tile>
+          )
+        })}
+      </div>
+    </section>
   )
 }
