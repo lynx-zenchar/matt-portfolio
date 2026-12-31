@@ -43,7 +43,6 @@ npm run preview
 src/
 ├── components/
 │   ├── Certifications.jsx
-│   ├── Halo.jsx
 │   ├── Skills.jsx
 │   ├── Navbar.jsx
 │   └── Footer.jsx
@@ -51,8 +50,6 @@ src/
 │   ├── Home.jsx
 │   ├── Experience.jsx
 │   └── Projects.jsx
-├── styles/
-│   └── Halo.css
 ├── theme.js
 ├── App.jsx
 └── main.jsx

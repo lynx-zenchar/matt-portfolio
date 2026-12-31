@@ -15,7 +15,6 @@ import GitHub from '@mui/icons-material/GitHub'
 import LinkedIn from '@mui/icons-material/LinkedIn'
 import LocationOn from '@mui/icons-material/LocationOnRounded'
 import { Link as RouterLink } from 'react-router-dom'
-import Halo from '../components/Halo'
 import Skills from '../components/Skills'
 
 export default function Home() {
@@ -97,15 +96,19 @@ export default function Home() {
           </Stack>
         </Box>
         <Box
+          component="img"
+          src="/mesoph.jpg"
+          alt="Matthew Eleazar"
           sx={{
             gridRow: { xs: 1, md: 'auto' },
-            width: '100%',
-            maxWidth: { xs: 260, md: 500 },
+            width: '75%',
+            maxWidth: { xs: 160, md: 300 },
+            aspectRatio: '1',
+            objectFit: 'cover',
+            borderRadius: '50%',
             mx: 'auto',
           }}
-        >
-          <Halo />
-        </Box>
+        />
       </Paper>
       <Skills />
       <Typography variant="h2" sx={{ mt: 6, mb: 2 }}>
