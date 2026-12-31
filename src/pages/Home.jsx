@@ -1,23 +1,21 @@
-import { Button, Link } from '@carbon/react'
 import {
-  ArrowRight,
-  LogoGithub,
-  LogoLinkedin,
-  Location,
-  Email,
-} from '@carbon/icons-react'
-import { Link as RouterLink } from 'react-router-dom'
+  Button,
+  ButtonGroup,
+  Link,
+  StatusLight,
+  Text,
+} from '@adobe/react-spectrum'
+import ArrowRight from '@spectrum-icons/workflow/ArrowRight'
 import Skills from '../components/Skills'
 
 export default function Home() {
   return (
     <>
-      <section className="intro">
+      <section className="hero">
         <div>
-          <p className="meta">
-            <Location size={16} />
-            Dallas, TX · Open to opportunities
-          </p>
+          <StatusLight variant="positive">
+            Open to opportunities · Dallas, TX
+          </StatusLight>
           <h1>Matthew Eleazar</h1>
           <p className="focus">Data Science · Machine Learning · Full Stack</p>
           <p className="bio">
@@ -25,36 +23,30 @@ export default function Home() {
             in Data Science and AI at the University of Dallas after earning my
             B.S. in Computer Science at Notre Dame.
           </p>
-          <div className="actions">
-            <Button as={RouterLink} to="/experience" renderIcon={ArrowRight}>
-              Experience
+          <ButtonGroup>
+            <Button elementType="a" variant="accent" href="/experience">
+              <Text>Experience</Text>
+              <ArrowRight />
             </Button>
             <Button
+              elementType="a"
+              variant="secondary"
               href="https://github.com/lynx-zenchar"
-              kind="ghost"
-              hasIconOnly
-              iconDescription="GitHub"
-              renderIcon={LogoGithub}
               target="_blank"
               rel="noreferrer"
-            />
+            >
+              GitHub
+            </Button>
             <Button
+              elementType="a"
+              variant="secondary"
               href="https://www.linkedin.com/in/matthew-eleazar-nd/"
-              kind="ghost"
-              hasIconOnly
-              iconDescription="LinkedIn"
-              renderIcon={LogoLinkedin}
               target="_blank"
               rel="noreferrer"
-            />
-            <Button
-              href="mailto:matteleazar@gmail.com"
-              kind="ghost"
-              hasIconOnly
-              iconDescription="Email"
-              renderIcon={Email}
-            />
-          </div>
+            >
+              LinkedIn
+            </Button>
+          </ButtonGroup>
         </div>
         <img src="/mesoph.jpg" alt="Matthew Eleazar" />
       </section>

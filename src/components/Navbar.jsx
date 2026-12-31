@@ -1,46 +1,42 @@
-import {
-  Header,
-  HeaderName,
-  HeaderNavigation,
-  HeaderMenuItem,
-  SkipToContent,
-} from '@carbon/react'
-import { Link, useLocation } from 'react-router-dom'
-import { Email } from '@carbon/icons-react'
-
-const pages = {
-  '/': 'Home',
-  '/experience': 'Experience',
-  '/projects': 'Projects',
-}
+import { ActionGroup, Button, Item, Text } from '@adobe/react-spectrum'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import Email from '@spectrum-icons/workflow/Email'
 
 export default function Navbar() {
   const { pathname } = useLocation()
+  const navigate = useNavigate()
   return (
-    <Header aria-label="Matthew Eleazar">
-      <SkipToContent href="#main" />
-      <HeaderName as={Link} to="/" prefix="" aria-label="Matthew Eleazar home">
-        ME
-      </HeaderName>
-      <HeaderNavigation aria-label="Portfolio">
-        {Object.entries(pages).map(([path, label]) => (
-          <HeaderMenuItem
-            key={path}
-            as={Link}
-            to={path}
-            aria-current={pathname === path ? 'page' : undefined}
-          >
-            {label}
-          </HeaderMenuItem>
-        ))}
-      </HeaderNavigation>
-      <a
-        className="contact"
-        href="mailto:matteleazar@gmail.com"
-        aria-label="Email Matthew"
-      >
-        Contact <Email size={20} />
+    <header className="masthead">
+      <a className="skip" href="#main">
+        Skip to content
       </a>
-    </Header>
+      <div className="bar">
+        <Link to="/" className="brand">
+          Matthew Eleazar
+        </Link>
+        <nav aria-label="Portfolio">
+          <ActionGroup
+            aria-label="Pages"
+            selectionMode="single"
+            disallowEmptySelection
+            selectedKeys={[pathname]}
+            onAction={(key) => navigate(key)}
+            isQuiet
+          >
+            <Item key="/">Home</Item>
+            <Item key="/experience">Experience</Item>
+            <Item key="/projects">Projects</Item>
+          </ActionGroup>
+        </nav>
+        <Button
+          elementType="a"
+          variant="secondary"
+          href="mailto:matteleazar@gmail.com"
+        >
+          <Email />
+          <Text>Contact</Text>
+        </Button>
+      </div>
+    </header>
   )
 }

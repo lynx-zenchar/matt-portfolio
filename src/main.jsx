@@ -1,14 +1,18 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource/ibm-plex-sans/latin-300.css'
-import '@fontsource/ibm-plex-sans/latin-400.css'
-import '@fontsource/ibm-plex-sans/latin-600.css'
-import '@fontsource/ibm-plex-mono/latin-400.css'
-import './portfolio.scss'
-import App from './App.jsx'
+import { Provider, defaultTheme } from '@adobe/react-spectrum'
+import './portfolio.css'
+import App from './App'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <Provider
+      theme={defaultTheme}
+      colorScheme="dark"
+      minHeight="100vh"
+      UNSAFE_className="portfolio"
+    >
+      <App />
+    </Provider>
   </StrictMode>,
 )

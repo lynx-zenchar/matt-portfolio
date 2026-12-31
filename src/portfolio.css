@@ -1,0 +1,269 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 24px;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+}
+main,
+footer {
+  width: min(1120px, 91%);
+  margin: auto;
+}
+main {
+  padding: 40px 0;
+  overflow-wrap: anywhere;
+}
+main:focus {
+  outline: none;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+}
+.skip:focus {
+  top: 0;
+  z-index: 5;
+  background: var(--surface);
+  color: inherit;
+  padding: 12px;
+}
+section {
+  margin-top: 36px;
+}
+main h1,
+main h2,
+main h3,
+main p,
+footer p {
+  margin: 0;
+}
+main h1 {
+  font-size: 32px;
+  line-height: 1.25;
+}
+main h2 {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+main h3 {
+  font-size: 17px;
+}
+main p,
+main li {
+  line-height: 1.6;
+}
+main ul {
+  padding-left: 20px;
+  margin: 0;
+}
+main li + li {
+  margin-top: 6px;
+}
+footer,
+.links,
+.actions,
+.tags,
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+footer {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+}
+nav.links {
+  margin-top: 16px;
+}
+.meta,
+footer p {
+  font-size: 14px;
+  color: var(--muted);
+  gap: 8px;
+}
+.tiles {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.preview {
+  width: 100%;
+  aspect-ratio: 2;
+  object-fit: cover;
+}
+.actions {
+  margin-top: auto;
+  padding-top: 10px;
+}
+.entry {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 20px;
+  padding: 24px 0;
+  max-width: 900px;
+}
+.entry + .entry {
+  border-top: 1px solid var(--line);
+}
+.entry > img {
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  object-fit: contain;
+  background: white;
+  border-radius: 6px;
+}
+.entry > div {
+  display: grid;
+  gap: 8px;
+}
+.role {
+  font-weight: 600;
+}
+@media (max-width: 740px) {
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  main {
+    padding: 24px 0;
+  }
+}
+.portfolio {
+  --surface: var(--spectrum-global-color-gray-200, #323232);
+  --line: var(--spectrum-global-color-gray-300, #4a4a4a);
+  --muted: var(--spectrum-global-color-gray-700, #c8c8c8);
+  font-family: adobe-clean, system-ui, sans-serif;
+}
+.masthead {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.bar {
+  width: min(1120px, 91%);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  gap: 16px;
+}
+.brand {
+  color: inherit;
+  font-size: 18px;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+main h1 {
+  font-size: 40px;
+  letter-spacing: -0.03em;
+}
+main h2 {
+  font-size: 25px;
+  letter-spacing: -0.02em;
+}
+.hero {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  align-items: center;
+  gap: 36px;
+  padding: 48px;
+  background: var(--surface);
+  border-radius: 14px;
+}
+.hero img {
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  justify-self: center;
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.12;
+  margin: 18px 0 12px;
+  letter-spacing: -0.045em;
+}
+.focus {
+  font-weight: 600;
+  font-size: 18px;
+}
+.bio {
+  font-size: 17px;
+  max-width: 64ch;
+  color: var(--muted);
+  margin: 12px 0 24px;
+}
+.skills {
+  border-top: 1px solid var(--line);
+}
+.skills > div {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.skills h3 {
+  font-size: 16px;
+}
+.card {
+  padding: 24px;
+  background: var(--surface);
+  border-radius: 10px;
+}
+.card p:not(.meta),
+main li {
+  color: var(--muted);
+}
+.preview {
+  border-radius: 5px;
+}
+@media (max-width: 760px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .bar nav {
+    order: 3;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px;
+  }
+  .hero img {
+    grid-row: 1;
+    width: 155px;
+  }
+  .skills > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .card {
+    padding: 16px;
+  }
+}

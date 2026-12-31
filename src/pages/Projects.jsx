@@ -1,5 +1,4 @@
-import { Link, Button, Tile, UnorderedList, ListItem } from '@carbon/react'
-import { LogoGithub, Launch } from '@carbon/icons-react'
+import { Link, Button } from '@adobe/react-spectrum'
 import { Tags } from '../components/Skills'
 
 const PROJECTS = [
@@ -211,25 +210,26 @@ const categories = {
 
 function ProjectCard({ project: p }) {
   return (
-    <Tile>
+    <article className="card">
       {p.image && <img className="preview" src={p.image} alt={p.title} />}
       <p className="meta">
         {p.type} · {p.date}
       </p>
       <h3>{p.title}</h3>
       <p>{p.description}</p>
-      <UnorderedList>
+      <ul>
         {p.highlights.map((h) => (
-          <ListItem key={h}>{h}</ListItem>
+          <li key={h}>{h}</li>
         ))}
-      </UnorderedList>
+      </ul>
       <Tags items={p.tags} />
       {(p.github || p.demo) && (
         <div className="actions">
           {p.github && (
             <Button
-              kind="tertiary"
-              renderIcon={LogoGithub}
+              elementType="a"
+              variant="secondary"
+
               href={p.github}
               target="_blank"
               rel="noreferrer"
@@ -240,7 +240,9 @@ function ProjectCard({ project: p }) {
           )}
           {p.demo && (
             <Button
-              renderIcon={Launch}
+              elementType="a"
+              variant="secondary"
+
               href={p.demo}
               target="_blank"
               rel="noreferrer"
@@ -250,7 +252,7 @@ function ProjectCard({ project: p }) {
           )}
         </div>
       )}
-    </Tile>
+    </article>
   )
 }
 

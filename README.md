@@ -10,8 +10,8 @@ Personal portfolio site built with React + Vite. Features pages for Home, Experi
  
 - **Framework:** React 19 + Vite
 - **Routing:** React Router DOM
-- **Styling:** IBM Carbon React, Carbon icons and Sass
-- **Fonts:** IBM Plex Sans and IBM Plex Mono (self-hosted)
+- **Styling:** Adobe React Spectrum and Spectrum workflow icons
+- **Fonts:** Spectrum and system font stack
 - **Deployment:** Vercel
  
 ---
@@ -50,7 +50,7 @@ src/
 │   ├── Home.jsx
 │   ├── Experience.jsx
 │   └── Projects.jsx
-├── portfolio.scss
+├── portfolio.css
 ├── App.jsx
 └── main.jsx
 ```
@@ -66,6 +66,6 @@ src/
 | Projects | `src/pages/Projects.jsx` |
 | Certifications | `src/components/Certifications.jsx` |
 | Profile photo | `public/mesoph.jpg` |
-| Color theme | Carbon Gray 100 in `src/portfolio.scss` |
+| Color theme | Spectrum Provider in `src/main.jsx` |
  
 ---

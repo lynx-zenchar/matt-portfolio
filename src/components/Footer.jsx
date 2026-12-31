@@ -1,4 +1,4 @@
-import { Link } from '@carbon/react'
+import { Link } from '@adobe/react-spectrum'
 
 export default function Footer() {
   return (
