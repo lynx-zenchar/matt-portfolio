@@ -1,42 +1,53 @@
-// Navbar.
-import { useState, useEffect } from 'react'
-import { NavLink } from 'react-router-dom'
-import '../styles/Navbar.css'
+import {
+  Header,
+  HeaderName,
+  HeaderNavigation,
+  HeaderMenuItem,
+  SkipToContent,
+} from '@carbon/react'
+import { Link, useLocation } from 'react-router-dom'
+import { Email } from '@carbon/icons-react'
 
-const NAV_LINKS = [
-  { to: '/',               label: 'Home' },
-  { to: '/resume',         label: 'Resume' },
-  { to: '/projects',       label: 'Projects' },
-  { to: '/certifications', label: 'Certifications' },
-]
+const pages = {
+  '/': 'Home',
+  '/#experience': 'Experience',
+  '/#projects': 'Projects',
+  '/resume': 'Resume',
+}
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
+  const { pathname, hash } = useLocation()
+  const active = pathname === '/' ? '/' + hash : pathname
   return (
-    <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
-      <NavLink to="/" className="navbar__brand">ME</NavLink>
-      <ul className="navbar__links">
-        {NAV_LINKS.map(({ to, label }) => (
-          <li key={to}>
-            <NavLink
-              to={to}
-              end={to === '/'}
-              className={({ isActive }) =>
-                `nav-link${isActive ? ' nav-link--active' : ''}`
-              }
-            >
-              {label}
-            </NavLink>
-          </li>
+    <Header aria-label="Matthew Eleazar">
+      <SkipToContent href="#main" />
+      <HeaderName
+        as={Link}
+        to="/"
+        prefix=""
+        aria-label="ME — Matthew Eleazar home"
+      >
+        ME
+      </HeaderName>
+      <HeaderNavigation aria-label="Portfolio">
+        {Object.entries(pages).map(([path, label]) => (
+          <HeaderMenuItem
+            key={path}
+            as={Link}
+            to={path}
+            aria-current={active === path || active === path.replace('#', '') ? 'page' : undefined}
+          >
+            {label}
+          </HeaderMenuItem>
         ))}
-      </ul>
-    </nav>
+      </HeaderNavigation>
+      <a
+        className="contact"
+        href="mailto:matteleazar@gmail.com"
+        aria-label="Contact Matthew by email"
+      >
+        Contact <Email size={20} />
+      </a>
+    </Header>
   )
 }

@@ -1,148 +1,185 @@
-// Home.jsx
-import '../styles/Home.css'
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa'
+import ProjectImage from '../components/ProjectImage'
+import { useState } from 'react'
+import { Button, ClickableTile } from '@carbon/react'
+import {
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  LogoGithub,
+  LogoLinkedin,
+  Email,
+  Launch,
+} from '@carbon/icons-react'
+import { Link } from 'react-router-dom'
+import { WorkHistory } from '../components/Experience'
+import { PROJECTS } from '../data/projects'
 
-const SKILL_CATEGORIES = {
-    'Programming': ['Python', 'SQL', 'R', 'JavaScript', 'Bash', 'Java', 'C/C++'],
-    'Data Science': ['Google BigQuery', 'Tableau', 'Pandas', 'Seaborn', 'scikit-learn', 'Logistic Regression', 'K-Nearest Neighbors', 'Random Forest', 'XGBoost'],
-    'AI / ML': ['TensorFlow', 'PyTorch', 'Hugging Face', 'BERTopic', 'FAISS', 'UMAP', 'HDBSCAN'],
-    'Software Development': ['Git', 'Linux', 'React.js', 'Node.js', 'Django', 'Flask', 'RESTful APIs', 'SQLite', 'MySQL'],
+function ExperienceSummary() {
+  const [expanded, setExpanded] = useState(false)
+  return (
+    <section className="home-section" id="experience">
+      <h2>Experience</h2>
+      <div className="narrative">
+        <p>
+          As an AI Engineer Intern at SFMG Wealth Advisors, I built an
+          on-premises platform to run language models privately and a search
+          tool for more than 70 MedTech investment memos.
+        </p>
+        <p>
+          I also replaced four Excel reports with a central dashboard that helps 18
+          investment professionals quickly identify idle cash, higher yields, and model allocation drift over 67,000 accounts.
+        </p>
+        <p>I’m now building software that flags billing discrepancies and unusual
+          changes in portfolio performance from one quarter to the next.
+        </p>
+        <p>
+          At the University of Dallas, I automate course reporting for the
+          eLearning team.
+          </p>
+          <p>
+          At Notre Dame, I worked on medical computer vision, from identifying
+          polyps in endoscopy videos to estimating a pulse from webcam footage.
+          I also helped computer science students work through algorithms and
+          proofs.
+        </p>
+        <Button
+          kind="tertiary"
+          renderIcon={expanded ? ChevronUp : ChevronDown}
+          aria-expanded={expanded}
+          aria-controls="work-history"
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? 'Hide work history' : 'View full experience'}
+        </Button>
+        <Link to="/experience">Experience, education and skills →</Link>
+      </div>
+      <div id="work-history" hidden={!expanded}>
+        {expanded && <WorkHistory />}
+      </div>
+    </section>
+  )
 }
 
-const CARDS = [
-    {
-        icon: '🎓',
-        title: 'Academic',
-        body: '4.0 GPA in an MS Data Science & AI at University of Dallas. B.S. Computer Science from Notre Dame with a Philosophy minor.',
-    },
-    {
-        icon: '🧠',
-        title: 'Research',
-        body: 'Two years across Notre Dame\'s Medical CV Lab and PPG Lab — polyp detection with SAM2 and remote PPG extraction from facial video.',
-    },
-    {
-        icon: '🚑',
-        title: 'Clinical',
-        body: 'Former EMT with hands-on 911 response experience across trauma, psychiatric, and medical calls. Patient care is why I care about building useful things.',
-    },
-    {
-        icon: '🎸',
-        title: 'Creative',
-        body: 'Co-founder, guitarist, and audio engineer for Pangdemonium — gigged across Notre Dame and released 5 original tracks to Spotify.',
-    },
-]
+function FeaturedProjects() {
+  return (
+    <section id="projects" className="home-section">
+      <h2>Featured Projects</h2>
+      <div className="featured-grid">
+        {PROJECTS.filter((project) => project.featured).map((project) => (
+          <ClickableTile
+            key={project.title}
+            href={project.github}
+            target="_blank"
+            rel="noreferrer"
+            className="feature-tile"
+          >
+            <ProjectImage project={project} />
+            <h3>{project.title}</h3>
+            <p>{project.featured.summary}</p>
+            <span>
+              GitHub <Launch aria-hidden="true" />
+            </span>
+          </ClickableTile>
+        ))}
+      </div>
+      <Button as={Link} to="/projects" renderIcon={ArrowRight}>
+        View all projects
+      </Button>
+    </section>
+  )
+}
+
+const inferenceCode = `from vllm import LLM, SamplingParams
+
+model = "Qwen/Qwen3.8-Flash-Next"
+
+engine = LLM(
+    model=model,
+    dtype="auto",
+    tensor_parallel_size=1,
+    gpu_memory_utilization=0.9,
+    max_model_len=8192,
+    enable_prefix_caching=True,
+)
+
+sampling = SamplingParams(
+    temperature=0.7,
+    top_p=0.9,
+    max_tokens=512,
+)
+
+def generate(prompt):
+    outputs = engine.generate(
+        [prompt],
+        sampling_params=sampling,
+    )
+    return outputs[0].outputs[0].text`
+
+// Tokenize only the Python constructs used in the decorative snippet.
+const pythonTokens = /("[^"]*"|\b(?:from|import|def|return|True|LLM|SamplingParams|generate|\d+(?:\.\d+)?)\b)/g
+const highlightedCode = inferenceCode.split(pythonTokens).map((token, index) => {
+  if (index % 2 === 0) return token
+  let kind = 'keyword'
+  if (token.startsWith('"')) kind = 'string'
+  else if (/^\d/.test(token) || token === 'True') kind = 'literal'
+  else if (['LLM', 'SamplingParams', 'generate'].includes(token)) kind = 'callable'
+  return <span key={index} className={kind}>{token}</span>
+})
+
+function InferenceBackdrop() {
+  return (
+    <pre className="inference-backdrop" aria-hidden="true">
+      <code>{highlightedCode}</code>
+    </pre>
+  )
+}
 
 export default function Home() {
-    return (
-        <div className="home">
-            {/* HERO */}
-            <section className="hero">
-                <div className="hero__grid" aria-hidden="true" />
-                <div className="hero__glow" aria-hidden="true" />
+  return (
+    <div className="home">
+      <section className="intro">
+        <InferenceBackdrop />
+        <img src="/mesoph.jpg" width="731" height="711" alt="Matthew Eleazar" />
+        <p className="greeting">Hi, I’m</p>
+        <h1>Matthew Eleazar</h1>
+        <p className="bio">
+          I solve complex business problems by creating custom software applications and by building the infrastructure to run LLMs and agents.</p>
+        <p className="bio">
+          I earned my B.S. in Computer Science at the University of Notre Dame. I am now pursuing my M.S. in Data Science and AI at the University of
+          Dallas
+        </p>
 
-                <div className="hero__inner">
-                    <div className="hero__content">
-                        <span className="hero__eyebrow">
-                            <span className="hero__dot" />
-                            Open to opportunities · Dallas, TX (Open to relocation across the US).
-                        </span>
-
-                        <h1 className="hero__name">
-                            Matthew<br />Eleazar
-                        </h1>
-
-                        <p className="hero__roles">
-                            <span>MS Data Science & AI</span>
-                            <span className="sep">·</span>
-                            <span>BS Computer Science</span>
-                            <span className="sep">·</span>
-                            <span>Former EMT</span>
-                            <span className="sep">·</span>
-                            <span>Guitarist</span>
-                            <span className="sep">·</span>
-                            <span>Audio Engineer</span>
-                        </p>
-
-                        <p className="hero__bio">
-                            Dedicated aspiring data scientist with a solid foundation in machine learning, AI, and full-stack development. Proficiency spans Python, SQL, React.js, and various ML frameworks including TensorFlow and PyTorch.
-                        </p>
-
-                        <p className="hero__bio">
-                            Currently pursuing an M.S. in Data Science and AI at the <b>University of Dallas</b> with a <b>4.0 GPA</b>, Previously earned B.S. in Computer Science from the <b>University of Notre Dame</b>. Passionate about applying AI and data science to solve real-world problems. 
-                        </p>
-
-                        <div className="hero__cta">
-                            <a href="/resume" className="btn btn--primary">
-                                View Resume
-                            </a>
-
-                            <a
-                                href="https://github.com/lynx-zenchar/lynx-zenchar"
-                                target="_blank"
-                                rel="noreferrer"
-                                className="btn btn--ghost icon-btn"
-                            >
-                                <FaGithub />
-                            </a>
-
-                            <a
-                                href="https://www.linkedin.com/in/matthew-eleazar-nd/"
-                                target="_blank"
-                                rel="noreferrer"
-                                className="btn btn--ghost icon-btn"
-                            >
-                                <FaLinkedin />
-                            </a>
-
-                            <a
-                                href="mailto:matteleazar@gmail.com"
-                                className="btn btn--ghost icon-btn"
-                            >
-                                <FaEnvelope />
-                            </a>
-                        </div>
-                    </div>
-
-                    <div className="hero__photo-wrap">
-                        <div className="hero__photo-ring" aria-hidden="true" />
-                        <img
-                            src="/mesoph.jpg"
-                            alt="Matthew Eleazar"
-                            className="hero__photo"
-                        />
-                    </div>
-                </div>
-
-                <div className="hero__corner-info">
-                    <span>matteleazar.tech</span>
-                    <span>(469) 720-7646</span>
-                    <span>Expected May 2027</span>
-                </div>
-            </section>
-
-            {/* SKILLS */}
-            <section className="skills-section">
-                <div className="skills-section__header">
-                    <span className="section-label">Stack</span>
-                    <h2>Technical Skills</h2>
-                </div>
-
-                <div className="skills-categories">
-                    {Object.entries(SKILL_CATEGORIES).map(([category, skills]) => (
-                        <div key={category} className="skills-category">
-                            <h3 className="skills-category__label">{category}</h3>
-                            <div className="skills-cloud">
-                                {skills.map((s) => (
-                                    <span key={s} className="skill-tag">
-                                        {s}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </section>
-
+        <p className="meta">Dallas, TX · Open to opportunities</p>
+        <div className="social">
+          <Button
+            href="mailto:matteleazar@gmail.com"
+            kind="ghost"
+            hasIconOnly
+            iconDescription="Email"
+            renderIcon={Email}
+          />
+          <Button
+            href="https://www.linkedin.com/in/matthew-eleazar-nd/"
+            kind="ghost"
+            hasIconOnly
+            iconDescription="LinkedIn"
+            renderIcon={LogoLinkedin}
+            target="_blank"
+            rel="noreferrer"
+          />
+          <Button
+            href="https://github.com/lynx-zenchar"
+            kind="ghost"
+            hasIconOnly
+            iconDescription="GitHub"
+            renderIcon={LogoGithub}
+            target="_blank"
+            rel="noreferrer"
+          />
         </div>
-    )
+      </section>
+      <ExperienceSummary />
+      <FeaturedProjects />
+    </div>
+  )
 }
