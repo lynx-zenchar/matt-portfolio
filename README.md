@@ -1,6 +1,6 @@
 # Matthew Eleazar — Portfolio
  
-Personal portfolio site built with React + Vite. Features pages for Home, Experience (including certifications), and Projects.
+Personal portfolio site built with React + Vite. Home includes an expandable work history and six featured projects. Experience and Projects have dedicated pages.
  
 **Live:** [matteleazar.tech](https://matteleazar.tech)
  
@@ -42,13 +42,14 @@ npm run preview
 ```
 src/
 ├── components/
+│   ├── Experience.jsx
 │   ├── Certifications.jsx
 │   ├── Skills.jsx
 │   ├── Navbar.jsx
 │   └── Footer.jsx
+├── data/projects.js
 ├── pages/
 │   ├── Home.jsx
-│   ├── Experience.jsx
 │   └── Projects.jsx
 ├── portfolio.scss
 ├── App.jsx
@@ -62,8 +63,8 @@ src/
 | What | Where |
 |---|---|
 | Personal info / bio | `src/pages/Home.jsx` |
-| Experience & education | `src/pages/Experience.jsx` |
-| Projects | `src/pages/Projects.jsx` |
+| Experience & education | `src/components/Experience.jsx` |
+| Projects | `src/data/projects.js` |
 | Certifications | `src/components/Certifications.jsx` |
 | Profile photo | `public/mesoph.jpg` |
 | Color theme | Carbon Gray 100 in `src/portfolio.scss` |

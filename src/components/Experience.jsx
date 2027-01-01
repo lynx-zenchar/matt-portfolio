@@ -1,7 +1,7 @@
 import { Link, UnorderedList, ListItem } from '@carbon/react'
 import { Portfolio } from '@carbon/icons-react'
-import Certifications from '../components/Certifications'
-import Skills, { Tags } from '../components/Skills'
+import Certifications from './Certifications'
+import Skills, { Tags } from './Skills'
 
 const EDUCATION = [
   {
@@ -39,22 +39,35 @@ const EDUCATION = [
 ]
 
 const EXPERIENCE = [
-  { org: 'SFMG' },
   {
-    title: 'Graduate Student Technical Analytics Assistant',
-    org: 'University of Dallas, eLearning Dept.',
+    title: 'AI Engineer Intern',
+    org: 'SFMG Wealth Advisors',
+    logo: '/sfmg.png',
+    location: 'Plano, TX',
+    date: 'Jun 2026 – Present',
+    bullets: [
+      'Replaced four Excel reports with a Python and Streamlit dashboard that 18 investment professionals use to review 67,000+ accounts across a $3.4 billion portfolio serving 1,132 households. Daily Orion API updates flag idle cash, opportunities for higher yields, upcoming bond maturities, and allocation drift.',
+      'Developing a pipeline that pulls quarterly portfolio, private equity, and billing data from the Orion REST API. The companion React, Vite, and FastAPI app flags performance outliers, billing discrepancies, benchmark drift, and classification errors.',
+      'Built a retrieval-augmented generation (RAG) system for 70+ MedTech investment memos using LlamaIndex, Qdrant, FastAPI, and vLLM. Combined hybrid search and reranking with GPU-accelerated OCR for PDFs.',
+      'Deployed an on-premises LLM platform on two NVIDIA DGX Spark nodes connected via ConnectX-7. Ran quantized models with vLLM and Open WebUI in Docker to keep client data on-site and avoid an estimated $4,000 in annual API costs.',
+      'Built a C# and .NET 8 WinForms application that automates annual HR and Finance budgeting through Excel COM interop.',
+    ],
+  },
+  {
+    title: 'Graduate Student Technical Analytics Assistant (Part-Time)',
+    org: 'University of Dallas, eLearning Department',
     logo: '/university_of_dallas.png',
     location: 'Irving, TX',
     date: 'Sep 2025 – Present',
     bullets: [
-      'Analyze 10,000+ Brightspace data points using SQL and Excel to produce executive-ready reports with 16 data visualizations for College of Business leadership.',
+      'Analyze 10,000+ Brightspace data points using SQL and Excel to produce reports and technical documentation with 16 visualizations of student engagement for College of Business leadership.',
       'Engineer ETL workflows transforming Banner SIS/Brightspace datasets into modular SQLite databases; execute validation queries surfacing enrollment discrepancies.',
-      'Develop 23+ course control sheets from registrar CSV datasets to support eLearning operations workflow.',
+      'Automate the conversion of Banner SIS CSV files into 23+ recurring course reports and operational control sheets using Python.',
     ],
   },
   {
     title: 'Teaching Assistant — Design & Analysis of Algorithms',
-    org: 'University of Notre Dame',
+    org: 'University of Notre Dame, CSE Department',
     logo: '/notredame.png',
     location: 'Notre Dame, IN',
     date: 'Jan 2025 – May 2025',
@@ -65,15 +78,15 @@ const EXPERIENCE = [
   },
   {
     title: 'Research Assistant',
-    org: 'Medical CV Lab (Prof. Danny Chen) & PPG Lab (Prof. Adam Czajka)',
+    org: 'Notre Dame Medical Computer Vision Lab (Prof. Danny Chen) & PPG Lab (Prof. Adam Czajka)',
     logo: '/notredame.png',
-    location: 'University of Notre Dame',
+    location: 'Notre Dame, IN',
     date: 'Oct 2022 – May 2025',
     bullets: [
       'Evaluated Meta SAM2 and ZipLab MPVSS for polyp detection and semantic segmentation on SUN-SEG (158,690 labeled colonoscopy frames).',
-      'Built GPU-enabled Conda environments, resolving 20+ dependency conflicts and building preprocessing pipelines for easy/hard dataset splits.',
+      'Built GPU-ready Python and Conda environments and resolved 20+ dependency conflicts, including CUDA issues. Wrote Bash scripts to standardize six endoscopy video datasets for training and evaluation.',
       'Engineered a tensor indexing pipeline extracting spatial patches across 256-frame facial video sequences as inputs to a 3D-CNN remote PPG model.',
-      'Deployed end-to-end OpenCV inference pipeline achieving ~15 FPS pulse waveform extraction via consumer webcam.',
+      'Supported webcam inference at approximately 1 FPS in a Python and OpenCV pipeline that extracted pulse waveforms from facial video.',
     ],
   },
   {
@@ -109,6 +122,22 @@ const EXPERIENCE = [
       'Assessed and monitored 10+ patients across trauma, psychiatric, and medical 911 calls; performed vitals, primary/secondary assessments, and ESO Suite documentation.',
       'Administered oxygen therapy, BVM ventilation, hemorrhage control, and naloxone; coordinated patient advocacy with EMS and ED staff.',
     ],
+  },
+]
+
+const ACTIVITIES = [
+  {
+    org: 'Pangdemonium',
+    title: 'Co-founder, Guitarist & Audio Engineer — Punk Rock Band',
+    date: 'Aug 2021 – May 2025',
+    location: 'Notre Dame, IN',
+  },
+  {
+    org: 'Fighting Irish Marching Band',
+    title: 'Drumline — University of Notre Dame',
+    logo: '/notredame.png',
+    date: 'Aug 2023 – May 2025',
+    location: 'Notre Dame, IN',
   },
 ]
 
@@ -154,23 +183,24 @@ function Entry({ entry }) {
   )
 }
 
+export function WorkHistory() {
+  return EXPERIENCE.map((entry) => <Entry key={entry.org} entry={entry} />)
+}
+
 export default function Experience() {
   return (
     <>
-      <h1>Experience</h1>
-      <nav className="links" aria-label="Experience sections">
-        {['Education', 'Certifications', 'Skills'].map((label) => (
-          <Link key={label} href={'#' + label.toLowerCase()}>
-            {label}
-          </Link>
-        ))}
-      </nav>
-      <section>
-        <h2>Work Experience</h2>
-        {EXPERIENCE.map((entry) => (
-          <Entry key={entry.org} entry={entry} />
-        ))}
-      </section>
+      <div id="experience">
+        <h1>Experience</h1>
+        <nav className="links" aria-label="Experience sections">
+          {['Education', 'Certifications', 'Skills'].map((label) => (
+            <Link key={label} href={'#' + label.toLowerCase()}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <WorkHistory />
+      </div>
       <section id="education">
         <h2>Education</h2>
         {EDUCATION.map((entry) => (
@@ -179,6 +209,20 @@ export default function Experience() {
       </section>
       <Certifications />
       <Skills />
+      <section>
+        <h2>Leadership &amp; Extracurriculars</h2>
+        {ACTIVITIES.map((entry) => (
+          <Entry key={entry.org} entry={entry} />
+        ))}
+      </section>
+      <section>
+        <h2>Beyond the Code</h2>
+        <p className="bio">
+          I’m a former EMT, guitarist, and audio engineer based in Dallas, TX.
+          I’m open to relocating anywhere in the US.
+        </p>
+        <Link href="tel:+14697207646">(469) 720-7646</Link>
+      </section>
     </>
   )
 }

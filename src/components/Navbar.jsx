@@ -10,16 +10,23 @@ import { Email } from '@carbon/icons-react'
 
 const pages = {
   '/': 'Home',
-  '/experience': 'Experience',
-  '/projects': 'Projects',
+  '/#experience': 'Experience',
+  '/#projects': 'Projects',
+  '/resume': 'Resume',
 }
 
 export default function Navbar() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
+  const active = pathname === '/' ? '/' + hash : pathname
   return (
     <Header aria-label="Matthew Eleazar">
       <SkipToContent href="#main" />
-      <HeaderName as={Link} to="/" prefix="" aria-label="Matthew Eleazar home">
+      <HeaderName
+        as={Link}
+        to="/"
+        prefix=""
+        aria-label="ME — Matthew Eleazar home"
+      >
         ME
       </HeaderName>
       <HeaderNavigation aria-label="Portfolio">
@@ -28,7 +35,7 @@ export default function Navbar() {
             key={path}
             as={Link}
             to={path}
-            aria-current={pathname === path ? 'page' : undefined}
+            aria-current={active === path || active === path.replace('#', '') ? 'page' : undefined}
           >
             {label}
           </HeaderMenuItem>
@@ -37,7 +44,7 @@ export default function Navbar() {
       <a
         className="contact"
         href="mailto:matteleazar@gmail.com"
-        aria-label="Email Matthew"
+        aria-label="Contact Matthew by email"
       >
         Contact <Email size={20} />
       </a>

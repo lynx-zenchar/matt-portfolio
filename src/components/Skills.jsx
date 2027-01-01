@@ -7,9 +7,10 @@ import {
 } from '@carbon/icons-react'
 
 const SKILL_CATEGORIES = {
-  Programming: ['Python', 'SQL', 'R', 'JavaScript', 'Bash', 'Java', 'C/C++'],
+  Programming: ['Python', 'SQL', 'R', 'JavaScript', 'Bash', 'Java', 'C/C++', 'C#', 'MATLAB'],
   'Data Science': [
     'Google BigQuery',
+    'Power BI', 'Excel', 'Streamlit',
     'Tableau',
     'Pandas',
     'Seaborn',
@@ -20,6 +21,7 @@ const SKILL_CATEGORIES = {
     'XGBoost',
   ],
   'AI / ML': [
+    'LLMs', 'RAG', 'AI Agents', 'vLLM', 'LlamaIndex', 'Qdrant', 'OpenCV',
     'TensorFlow',
     'PyTorch',
     'Hugging Face',
@@ -29,6 +31,7 @@ const SKILL_CATEGORIES = {
     'HDBSCAN',
   ],
   'Software Development': [
+    'FastAPI', '.NET', 'Docker', 'AWS EC2',
     'Git',
     'Linux',
     'React.js',
