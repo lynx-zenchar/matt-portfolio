@@ -44,7 +44,7 @@ export default function Home() {
           />
           <Typography
             variant="h1"
-            sx={{ fontSize: 'clamp(3rem,7vw,6.5rem)', lineHeight: 1.03, my: 3 }}
+            sx={{ fontSize: 'clamp(2rem,4vw,4rem)', lineHeight: 1.03, my: 3 }}
           >
             Matthew
             <br />
