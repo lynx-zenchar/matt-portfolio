@@ -149,7 +149,6 @@ export default function Home() {
           Dallas
         </p>
 
-        <p className="meta">Dallas, TX · Open to opportunities</p>
         <div className="social">
           <Button
             href="mailto:matteleazar@gmail.com"
