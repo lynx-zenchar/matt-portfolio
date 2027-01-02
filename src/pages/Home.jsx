@@ -38,14 +38,8 @@ function ExperienceSummary() {
           unusual changes in portfolio performance from one quarter to the next.
         </p>
         <p>
-          At the University of Dallas, I automate course reporting for the
-          eLearning team.
-          </p>
-          <p>
-          At Notre Dame, I worked on medical computer vision, from identifying
-          polyps in endoscopy videos to estimating a pulse from webcam footage.
-          I also helped computer science students work through algorithms and
-          proofs.
+          At UD, I automate course reporting for the eLearning team and at ND I
+          was a TA for Algorithms and worked in a medical computer vision lab.
         </p>
         <Button
           kind="tertiary"
