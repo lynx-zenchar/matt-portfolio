@@ -40,7 +40,7 @@ const EDUCATION = [
 
 const EXPERIENCE = [
   {
-    title: 'AI Engineer Intern',
+    title: 'AI/Software Engineer Intern',
     org: 'SFMG Wealth Advisors',
     logo: '/sfmg.png',
     location: 'Plano, TX',
@@ -50,6 +50,7 @@ const EXPERIENCE = [
       'Developing a pipeline that pulls quarterly portfolio, private equity, and billing data from the Orion REST API. The companion React, Vite, and FastAPI app flags performance outliers, billing discrepancies, benchmark drift, and classification errors.',
       'Built a retrieval-augmented generation (RAG) system for 70+ MedTech investment memos using LlamaIndex, Qdrant, FastAPI, and vLLM. Combined hybrid search and reranking with GPU-accelerated OCR for PDFs.',
       'Deployed an on-premises LLM platform on two NVIDIA DGX Spark nodes connected via ConnectX-7. Ran quantized models with vLLM and Open WebUI in Docker to keep client data on-site and avoid an estimated $4,000 in annual API costs.',
+      'Set up an agent that retrieves money market fund yields.',
       'Built a C# and .NET 8 WinForms application that automates annual HR and Finance budgeting through Excel COM interop.',
     ],
   },

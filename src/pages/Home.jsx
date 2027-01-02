@@ -21,16 +21,21 @@ function ExperienceSummary() {
       <h2>Experience</h2>
       <div className="narrative">
         <p>
-          As an AI Engineer Intern at SFMG Wealth Advisors, I built an
-          on-premises platform to run language models privately and a search
-          tool for more than 70 MedTech investment memos.
+          While working on my Master&apos;s, I&apos;m also interning as an AI/Software
+          Engineer at SFMG Wealth Advisors in Plano, TX where I replaced four
+          dense Excel reports with a centralized dashboard that helps 18
+          investment professionals quickly identify idle cash, higher yield
+          opportunities, and model allocation drift over 67,000 accounts.
         </p>
         <p>
-          I also replaced four Excel reports with a central dashboard that helps 18
-          investment professionals quickly identify idle cash, higher yields, and model allocation drift over 67,000 accounts.
+          I also built an on-premises infrastructure to run large language
+          models privately and set up an agent that retrieves money market fund
+          yields and a search tool (using RAG) for more than 70 MedTech
+          investment memos.
         </p>
-        <p>I’m now building software that flags billing discrepancies and unusual
-          changes in portfolio performance from one quarter to the next.
+        <p>
+          I’m now building software that flags billing discrepancies and
+          unusual changes in portfolio performance from one quarter to the next.
         </p>
         <p>
           At the University of Dallas, I automate course reporting for the
