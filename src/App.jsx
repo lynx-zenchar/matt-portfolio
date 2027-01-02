@@ -12,6 +12,7 @@ import Experience from './components/Experience'
 import Home from './pages/Home'
 import Projects from './pages/Projects'
 import Resume from './pages/Resume'
+import Music from './pages/Music'
 import { useEffect } from 'react'
 
 function HomeRoute() {
@@ -55,6 +56,7 @@ export default function App() {
           <Route path="/experience" element={<Experience />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/resume" element={<Resume />} />
+          <Route path="/music" element={<Music />} />
           <Route
             path="/certifications"
             element={<Navigate replace to="/experience#certifications" />}

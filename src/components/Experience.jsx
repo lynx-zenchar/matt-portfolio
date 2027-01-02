@@ -20,7 +20,7 @@ const EDUCATION = [
   },
   {
     school: 'University of Notre Dame',
-    logo: '/notredame.png',
+    logo: '/notre-dame-monogram.png',
     location: 'Notre Dame, IN',
     degree: 'B.S. Computer Science; Minor in Philosophy',
     date: 'May 2025',
@@ -69,7 +69,7 @@ const EXPERIENCE = [
   {
     title: 'Teaching Assistant — Design & Analysis of Algorithms',
     org: 'University of Notre Dame, CSE Department',
-    logo: '/notredame.png',
+    logo: '/notre-dame-monogram.png',
     location: 'Notre Dame, IN',
     date: 'Jan 2025 – May 2025',
     bullets: [
@@ -80,7 +80,7 @@ const EXPERIENCE = [
   {
     title: 'Research Assistant',
     org: 'Notre Dame Medical Computer Vision Lab (Prof. Danny Chen) & PPG Lab (Prof. Adam Czajka)',
-    logo: '/notredame.png',
+    logo: '/notre-dame-monogram.png',
     location: 'Notre Dame, IN',
     date: 'Oct 2022 – May 2025',
     bullets: [
@@ -136,7 +136,7 @@ const ACTIVITIES = [
   {
     org: 'Fighting Irish Marching Band',
     title: 'Drumline — University of Notre Dame',
-    logo: '/notredame.png',
+    logo: '/notre-dame-monogram.png',
     date: 'Aug 2023 – May 2025',
     location: 'Notre Dame, IN',
   },

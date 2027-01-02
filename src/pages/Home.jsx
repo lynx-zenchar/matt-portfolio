@@ -21,25 +21,23 @@ function ExperienceSummary() {
       <h2>Experience</h2>
       <div className="narrative">
         <p>
-          While working on my Master&apos;s, I&apos;m also interning as an AI/Software
-          Engineer at SFMG Wealth Advisors in Plano, TX where I replaced four
+          At SFMG, I replaced four
           dense Excel reports with a centralized dashboard that helps 18
-          investment professionals quickly identify idle cash, higher yield
-          opportunities, and model allocation drift over 67,000 accounts.
+          investment professionals quickly identify idle cash, higher money market fund yield
+          opportunitie using a custom agent, and model allocation drift over 67,000 managed accounts.
         </p>
         <p>
           I also built an on-premises infrastructure to run large language
-          models privately and set up an agent that retrieves money market fund
-          yields and a search tool (using RAG) for more than 70 MedTech
+          models privately and search/summarize tool (using RAG) for more than 70 MedTech
           investment memos.
         </p>
         <p>
           I’m now building software that flags billing discrepancies and
-          unusual changes in portfolio performance from one quarter to the next.
+          unusual changes in portfolio performance from one quarter to the next for the firm.
         </p>
         <p>
-          At UD, I automate course reporting for the eLearning team and at ND I
-          was a TA for Algorithms and worked in a medical computer vision lab.
+          At UD, I automate course reporting for the eLearning team. At ND I
+          was a TA for Algorithms, worked in a medical computer vision lab, played guitar, drums, and sang for various musical groups.
         </p>
         <Button
           kind="tertiary"
@@ -48,7 +46,7 @@ function ExperienceSummary() {
           aria-controls="work-history"
           onClick={() => setExpanded(!expanded)}
         >
-          {expanded ? 'Hide work history' : 'View full experience'}
+          {expanded ? 'Hide work history' : 'View more experience'}
         </Button>
         <Link to="/experience">Experience, education and skills →</Link>
       </div>
@@ -82,7 +80,7 @@ function FeaturedProjects() {
         ))}
       </div>
       <Button as={Link} to="/projects" renderIcon={ArrowRight}>
-        View all projects
+        View more projects
       </Button>
     </section>
   )
@@ -138,17 +136,21 @@ export default function Home() {
     <div className="home">
       <section className="intro">
         <InferenceBackdrop />
-        <img src="/mesoph.jpg" width="731" height="711" alt="Matthew Eleazar" />
+        <img src="/grad-me-hero.jpg" width="512" height="512" alt="Matthew Eleazar" />
         <p className="greeting">Hi, I’m</p>
         <h1>Matthew Eleazar</h1>
         <p className="bio">
           I solve complex business problems by creating custom software applications and by building the infrastructure to run LLMs and agents.</p>
         <p className="bio">
-          I earned my B.S. in Computer Science at the University of Notre Dame. I am now pursuing my M.S. in Data Science and AI at the University of
-          Dallas
+          I earned my B.S. in Computer Science and a minor in Philosophy at the University of Notre Dame. I am now pursuing my M.S. in Data Science and AI at the University of
+          Dallas. While in school, I'm also working as an AI/Software Engineer intern at SFMG Wealth Advisors in Plano, TX.
+        </p>
+        <p className="bio">
+
+          Outside of work and school, I am a musician.
         </p>
 
-        <p className="meta">Open to opportunities</p>
+        <p className="meta">Open to opportunities across the US.</p>
         <div className="social">
           <Button
             href="mailto:matteleazar@gmail.com"

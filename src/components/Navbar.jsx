@@ -13,6 +13,7 @@ const pages = {
   '/#experience': 'Experience',
   '/#projects': 'Projects',
   '/resume': 'Resume',
+  '/music': 'Music',
 }
 
 export default function Navbar() {
